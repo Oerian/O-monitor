@@ -5,6 +5,7 @@
  */
 
 import { defineComponent } from '../../core/component.js';
+import { detectLowQuotaAlert, resolveAccountDisplayAlias } from '../../core/accountAlerts.js';
 import {
   h,
   patchAttr,
@@ -22,6 +23,7 @@ import {
 } from '../../core/formatters.js';
 import { createSvgIcon } from '../../icons/SvgIcon.js';
 import { getEffectiveLocale, t } from '../../i18n/index.js';
+import { uiStore } from '../../store/uiStore.js';
 
 /**
  * 归一化动态配额池列表；在官方配额尚未返回时回退预占 Gemini 与 Claude & GPT 两个标准池槽位。
@@ -706,7 +708,40 @@ export const QuotaPoolsWidget = defineComponent({
   setup({ props, onCleanup }) {
     const compactHover = Boolean(props.compactHover);
     const titleTextEl = h('span', { text: t('module.quotas') });
+    const accountAliasPill = h('span', {
+      className: 'status-tag quota-account-alias-pill',
+      hidden: true,
+    });
     const tierBadge = h('span', { className: 'panel-meta', text: 'Google AI · Pro' });
+
+    let dismissedAlertSig = '';
+    let currentAlertSig = '';
+    const lowAlertTextEl = h('span', { className: 'quota-low-alert-text' });
+    const lowAlertSwitchBtn = h('button', {
+      type: 'button',
+      className: 'btn-ghost-sm quota-low-alert-switch',
+      onClick: () => {
+        uiStore.setState({ activeView: 'settings', settingsSubTab: 'account' });
+      },
+    });
+    const lowAlertDismissBtn = h('button', {
+      type: 'button',
+      className: 'btn-ghost-sm quota-low-alert-dismiss',
+      onClick: () => {
+        dismissedAlertSig = currentAlertSig;
+        patchAttr(lowAlertBanner, 'hidden', true);
+      },
+    });
+    const lowAlertBanner = h(
+      'div',
+      { className: 'quota-low-alert-banner', role: 'status', hidden: true },
+      [
+        h('span', { className: 'quota-low-alert-dot is-pulsing', 'aria-hidden': 'true' }),
+        lowAlertTextEl,
+        h('div', { className: 'quota-low-alert-actions' }, [lowAlertSwitchBtn, lowAlertDismissBtn]),
+      ]
+    );
+    lowAlertBanner.hidden = true;
 
     const ratePopTitleEl = h('span', {
       className: 'quota-rate-pop-title',
@@ -1000,8 +1035,9 @@ export const QuotaPoolsWidget = defineComponent({
           titleTextEl,
           rateHelpBtn,
         ]),
-        tierBadge,
+        h('div', { className: 'quota-header-right' }, [accountAliasPill, tierBadge]),
       ]),
+      lowAlertBanner,
       poolsListEl,
       reserveLegendEl,
       ratePopoverEl,
@@ -1065,6 +1101,28 @@ export const QuotaPoolsWidget = defineComponent({
       legendReservedItemEl.hidden = !showReserved;
       patchAttr(legendReservedItemEl, 'hidden', !showReserved);
       patchText(tierBadge, formatAccountTierBadge(data.account));
+      const alias = resolveAccountDisplayAlias(data.account, data.settings);
+      patchText(accountAliasPill, alias);
+      patchAttr(accountAliasPill, 'title', data.account?.email || null);
+      patchAttr(accountAliasPill, 'hidden', !alias);
+
+      const lowAlert = !compactHover
+        ? detectLowQuotaAlert({ account: data.account, quotas, settings: data.settings })
+        : null;
+      currentAlertSig = lowAlert ? `${lowAlert.email}:${lowAlert.poolKey}` : '';
+      const showLowAlert = Boolean(lowAlert && currentAlertSig !== dismissedAlertSig);
+      patchAttr(lowAlertBanner, 'hidden', !showLowAlert);
+      if (showLowAlert) {
+        patchText(
+          lowAlertTextEl,
+          t('quota.lowAlertTitle', {
+            pool: lowAlert.poolLabel,
+            percent: String(lowAlert.remainingPct),
+          })
+        );
+        patchText(lowAlertSwitchBtn, t('quota.lowAlertSwitch'));
+        patchText(lowAlertDismissBtn, t('quota.lowAlertDismiss'));
+      }
       patchKeyedList(
         poolsListEl,
         poolItems,

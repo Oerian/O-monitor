@@ -641,6 +641,7 @@ export function buildBundle(panelDir = PANEL_DIR) {
     'src/core/domPatch.js',
     'src/core/component.js',
     'src/core/formatters.js',
+    'src/core/accountAlerts.js',
     'src/core/stepInspector.js',
     'src/core/settingsBackup.js',
     'src/core/xlsxBuilder.js',

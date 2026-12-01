@@ -20,6 +20,7 @@ import {
   resolveClientEffectiveOverlayMountMode,
 } from '../../../shared/window-bridge-protocol.mjs';
 import { App } from '../../App.js';
+import { resolveAccountDisplayAlias } from '../../core/accountAlerts.js';
 import {
   PANEL_SCALE_FACTORS,
   applyAppearanceToRoot,
@@ -362,6 +363,8 @@ export function mountWindowOverlay() {
   }
 
   const updateDot = h('span', { className: 'wm-update-dot', hidden: true });
+  const capsuleAliasEl = h('span', { className: 'wm-account-alias', hidden: true });
+  capsuleAliasEl.hidden = true;
   const topbarUpdateIcon = createSvgIcon('arrow-down', { size: 10 });
   const topbarUpdateLabel = h('span', {
     className: 'wm-update-label',
@@ -505,6 +508,7 @@ export function mountWindowOverlay() {
       capsuleSlots[3].el,
       capsuleSeps[3],
       capsuleSlots[4].el,
+      capsuleAliasEl,
       updateDot,
     ]
   );
@@ -1793,6 +1797,10 @@ export function mountWindowOverlay() {
 
     patchClasses(capsuleBtn, { 'is-running': slotCtx.isRunning });
     applyCapsuleSlots(slotKeys, slotCtx);
+    const activeAlias = resolveAccountDisplayAlias(telemetry.account, telemetry.settings);
+    patchText(capsuleAliasEl, activeAlias);
+    patchAttr(capsuleAliasEl, 'title', activeAlias ? telemetry.account?.email || activeAlias : null);
+    patchAttr(capsuleAliasEl, 'hidden', !activeAlias);
 
     const updateMode = normalizeClientUpdateMode(
       telemetry.settings?.pluginUpdateMode,

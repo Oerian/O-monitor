@@ -2377,6 +2377,9 @@ const I18N_MESSAGES_ZH_CN = Object.freeze({
 'quota.footTokensCustom': '本周累计: {tok} ({cost})',
 'quota.footTokensCycle': '周期累计: {tok} ({cost})',
 'quota.footCredits': 'AI 积分: {credits}',
+'quota.lowAlertTitle': '当前 {pool} 5h 余量仅剩 {percent}%，建议切换账号',
+'quota.lowAlertSwitch': '前往切换',
+'quota.lowAlertDismiss': '忽略',
 'quota.footCallsCustom': '本周调用: {calls} 次',
 'quota.footCallsCycle': '周期调用: {calls} 次',
 'quota.footTipCustom': '按本机自然周（周一 00:00 起）统计',
@@ -3746,6 +3749,9 @@ const I18N_MESSAGES_ZH_TW = Object.freeze({
 "quota.footTokensCustom": "本週累計: {tok} ({cost})",
 "quota.footTokensCycle": "週期累計: {tok} ({cost})",
 "quota.footCredits": "AI 點數: {credits}",
+"quota.lowAlertTitle": "目前 {pool} 5h 餘量僅剩 {percent}%，建議切換帳號",
+"quota.lowAlertSwitch": "前往切換",
+"quota.lowAlertDismiss": "略過",
 "quota.footCallsCustom": "本週呼叫: {calls} 次",
 "quota.footCallsCycle": "週期呼叫: {calls} 次",
 "quota.footTipCustom": "依本機自然週（週一 00:00 起）統計",
@@ -5110,6 +5116,9 @@ const I18N_MESSAGES_EN_US = Object.freeze({
 'quota.footTokensCustom': 'Week Total: {tok} ({cost})',
 'quota.footTokensCycle': 'Cycle Total: {tok} ({cost})',
 'quota.footCredits': 'AI Credits: {credits}',
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 'quota.footCallsCustom': 'Week Calls: {calls}',
 'quota.footCallsCycle': 'Cycle Calls: {calls}',
 'quota.footTipCustom': 'Counted since Monday 00:00 local time',
@@ -6479,6 +6488,9 @@ const I18N_MESSAGES_JA_JP = Object.freeze({
 "quota.footTokensCustom": "今週合計: {tok} ({cost})",
 "quota.footTokensCycle": "サイクル合計: {tok} ({cost})",
 "quota.footCredits": "AI クレジット: {credits}",
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 "quota.footCallsCustom": "今週回数: {calls} 回",
 "quota.footCallsCycle": "サイクル回数: {calls} 回",
 "quota.footTipCustom": "ローカル時刻の月曜 00:00 から集計",
@@ -7833,6 +7845,9 @@ const I18N_MESSAGES_KO_KR = Object.freeze({
 "quota.footTokensCustom": "이번 주 합계: {tok} ({cost})",
 "quota.footTokensCycle": "주기 합계: {tok} ({cost})",
 "quota.footCredits": "AI 크레딧: {credits}",
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 "quota.footCallsCustom": "이번 주 호출: {calls}회",
 "quota.footCallsCycle": "주기 호출: {calls}회",
 "quota.footTipCustom": "로컬 시간 월요일 00:00부터 집계됩니다",
@@ -9187,6 +9202,9 @@ const I18N_MESSAGES_DE_DE = Object.freeze({
 "quota.footTokensCustom": "Woche gesamt: {tok} ({cost})",
 "quota.footTokensCycle": "Zyklus gesamt: {tok} ({cost})",
 "quota.footCredits": "AI Credits: {credits}",
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 "quota.footCallsCustom": "Wochenaufrufe: {calls}",
 "quota.footCallsCycle": "Zyklusaufrufe: {calls}",
 "quota.footTipCustom": "Gezählt ab Montag 00:00 Ortszeit",
@@ -10541,6 +10559,9 @@ const I18N_MESSAGES_FR_FR = Object.freeze({
 "quota.footTokensCustom": "Total semaine : {tok} ({cost})",
 "quota.footTokensCycle": "Total cycle : {tok} ({cost})",
 "quota.footCredits": "Crédits IA : {credits}",
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 "quota.footCallsCustom": "Appels semaine : {calls}",
 "quota.footCallsCycle": "Appels cycle : {calls}",
 "quota.footTipCustom": "Compté depuis lundi 00:00 heure locale",
@@ -11905,6 +11926,9 @@ const I18N_MESSAGES_VI_VN = Object.freeze({
 'quota.footTokensCustom': 'Tổng tuần: {tok} ({cost})',
 'quota.footTokensCycle': 'Tổng chu kỳ: {tok} ({cost})',
 'quota.footCredits': 'AI Credits: {credits}',
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 'quota.footCallsCustom': 'Lượt tuần: {calls}',
 'quota.footCallsCycle': 'Lượt chu kỳ: {calls}',
 'quota.footTipCustom': 'Tính từ 00:00 thứ Hai giờ địa phương',
@@ -13284,6 +13308,9 @@ const I18N_MESSAGES_RU_RU = Object.freeze({
 'quota.footTokensCustom': 'За неделю: {tok} ({cost})',
 'quota.footTokensCycle': 'За цикл: {tok} ({cost})',
 'quota.footCredits': 'AI-кредиты: {credits}',
+'quota.lowAlertTitle': '{pool} 5h quota down to {percent}%, consider switching',
+'quota.lowAlertSwitch': 'Switch Account',
+'quota.lowAlertDismiss': 'Dismiss',
 'quota.footCallsCustom': 'Вызовов за неделю: {calls}',
 'quota.footCallsCycle': 'Вызовов за цикл: {calls}',
 'quota.footTipCustom': 'Считается с понедельника 00:00 по местному времени',
@@ -17903,6 +17930,47 @@ colorMap.set(seed,formatRingSlotHsl(nat,shift));
 return colorMap;
 }
 return { formatShortMonthName, formatShortWeekdayName, formatMetric, formatSpeedMetric, formatCachePct, formatPctNumber, getSpeedToneClass, getCacheToneClass, getStepCostToneClass, getTtftToneClass, formatTokens, formatTokensPrecise, formatCompactBytes, formatCnyApprox, formatSecondaryCostApprox, formatFxRateCaption, formatDateSpanBadge, formatTrendSlotFullLabel, formatUsd, speedReasonText, formatAnomalyKindLabel, formatAnomalyTagText, resolveModelAnomalySummary, formatStepAnomalyInlineSummary, buildStepAnomalyDiagnostic, buildStepCompactionDiagnostic, buildStepRevertedDiagnostic, hasStepSafetyReview, buildStepSafetyReviewDiagnostic, buildStepSafetyReviewInlineRow, formatTimingDetailSec, hasStepTimingData, buildStepTimingDiagnostic, buildModelAnomalyDiagnostic, sampleSummary, formatCountdown, formatCompactDateTime, formatElapsedSec, stripVendorModelPrefix, resolveModelDisplayInfo, mergeModelsByDisplayName, getAgentBadgeClass, formatQuotaPoolLabel, formatAgentBadgeText, formatAgentLabel, formatConversationMeta, formatLiveActivityLabel, formatLiveActivityDetail, getTaskStepsSignature, formatLiveTaskStepsProgress, getCanonicalModelColorSeed, resolveDeterministicModelColor, buildDeterministicModelColorMap };
+})();
+
+// --- src/core/accountAlerts.js ---
+const { resolveAccountDisplayAlias, detectLowQuotaAlert } = (() => {
+function resolveAccountDisplayAlias(account,settings){
+if(!account || account.status !== 'signedIn')return '';
+const email = typeof account.email === 'string' ? account.email.trim().toLowerCase(): '';
+if(!email)return '';
+const alias = settings?.accountMeta?.[email]?.alias;
+return typeof alias === 'string' ? alias.trim(): '';
+}
+
+function detectLowQuotaAlert({account,quotas,settings,thresholdPct = 15} ={}){
+if(!account || account.status !== 'signedIn')return null;
+const pools = Array.isArray(quotas?.pools)? quotas.pools :[];
+let lowest = null;
+for(const pool of pools){
+if(!pool || typeof pool !== 'object')continue;
+const rem = Number.isFinite(Number(pool.remainingPct))
+? Number(pool.remainingPct)
+: Number.isFinite(Number(pool.usedPct))
+? Math.max(0,100 - Number(pool.usedPct))
+: null;
+if(rem === null || rem > thresholdPct)continue;
+if(!lowest || rem < lowest.remainingPct){
+lowest ={
+poolKey: String(pool.poolKey || pool.poolLabel || ''),
+poolLabel: String(pool.poolLabel || pool.poolKey || 'Gemini'),
+remainingPct: Math.max(0,+rem.toFixed(1)),
+};
+}
+}
+if(!lowest)return null;
+const email = typeof account.email === 'string' ? account.email.trim().toLowerCase(): '';
+return{
+...lowest,
+email,
+alias: resolveAccountDisplayAlias(account,settings),
+};
+}
+return { resolveAccountDisplayAlias, detectLowQuotaAlert };
 })();
 
 // --- src/core/stepInspector.js ---
@@ -35143,7 +35211,39 @@ name: 'QuotaPoolsWidget',
 setup({props,onCleanup}){
 const compactHover = Boolean(props.compactHover);
 const titleTextEl = h('span',{text: t('module.quotas')});
+const accountAliasPill = h('span',{
+className: 'status-tag quota-account-alias-pill',
+hidden: true,
+});
 const tierBadge = h('span',{className: 'panel-meta',text: 'Google AI · Pro'});
+let dismissedAlertSig = '';
+let currentAlertSig = '';
+const lowAlertTextEl = h('span',{className: 'quota-low-alert-text'});
+const lowAlertSwitchBtn = h('button',{
+type: 'button',
+className: 'btn-ghost-sm quota-low-alert-switch',
+onClick:()=>{
+uiStore.setState({activeView: 'settings',settingsSubTab: 'account'});
+},
+});
+const lowAlertDismissBtn = h('button',{
+type: 'button',
+className: 'btn-ghost-sm quota-low-alert-dismiss',
+onClick:()=>{
+dismissedAlertSig = currentAlertSig;
+patchAttr(lowAlertBanner,'hidden',true);
+},
+});
+const lowAlertBanner = h(
+'div',
+{className: 'quota-low-alert-banner',role: 'status',hidden: true},
+[
+h('span',{className: 'quota-low-alert-dot is-pulsing','aria-hidden': 'true'}),
+lowAlertTextEl,
+h('div',{className: 'quota-low-alert-actions'},[lowAlertSwitchBtn,lowAlertDismissBtn]),
+]
+);
+lowAlertBanner.hidden = true;
 const ratePopTitleEl = h('span',{
 className: 'quota-rate-pop-title',
 text: t('quota.ratePopTitle'),
@@ -35414,8 +35514,9 @@ createSvgIcon('pulse',{size: 13}),
 titleTextEl,
 rateHelpBtn,
 ]),
-tierBadge,
+h('div',{className: 'quota-header-right'},[accountAliasPill,tierBadge]),
 ]),
+lowAlertBanner,
 poolsListEl,
 reserveLegendEl,
 ratePopoverEl,
@@ -35476,6 +35577,27 @@ patchAttr(legendExternalItemEl,'hidden',!hasExternal);
 legendReservedItemEl.hidden = !showReserved;
 patchAttr(legendReservedItemEl,'hidden',!showReserved);
 patchText(tierBadge,formatAccountTierBadge(data.account));
+const alias = resolveAccountDisplayAlias(data.account,data.settings);
+patchText(accountAliasPill,alias);
+patchAttr(accountAliasPill,'title',data.account?.email || null);
+patchAttr(accountAliasPill,'hidden',!alias);
+const lowAlert = !compactHover
+? detectLowQuotaAlert({account: data.account,quotas,settings: data.settings})
+: null;
+currentAlertSig = lowAlert ? `${lowAlert.email}:${lowAlert.poolKey}` : '';
+const showLowAlert = Boolean(lowAlert && currentAlertSig !== dismissedAlertSig);
+patchAttr(lowAlertBanner,'hidden',!showLowAlert);
+if(showLowAlert){
+patchText(
+lowAlertTextEl,
+t('quota.lowAlertTitle',{
+pool: lowAlert.poolLabel,
+percent: String(lowAlert.remainingPct),
+})
+);
+patchText(lowAlertSwitchBtn,t('quota.lowAlertSwitch'));
+patchText(lowAlertDismissBtn,t('quota.lowAlertDismiss'));
+}
 patchKeyedList(
 poolsListEl,
 poolItems,
@@ -59762,6 +59884,8 @@ const count = runningCountOverride !== null ? runningCountOverride : lastRunning
 return isClientTopbarMultiSessionVisible(mode,count);
 }
 const updateDot = h('span',{className: 'wm-update-dot',hidden: true});
+const capsuleAliasEl = h('span',{className: 'wm-account-alias',hidden: true});
+capsuleAliasEl.hidden = true;
 const topbarUpdateIcon = createSvgIcon('arrow-down',{size: 10});
 const topbarUpdateLabel = h('span',{
 className: 'wm-update-label',
@@ -59904,6 +60028,7 @@ capsuleSeps[2],
 capsuleSlots[3].el,
 capsuleSeps[3],
 capsuleSlots[4].el,
+capsuleAliasEl,
 updateDot,
 ]
 );
@@ -61122,6 +61247,10 @@ runningSwarmCount
 );
 patchClasses(capsuleBtn,{'is-running': slotCtx.isRunning});
 applyCapsuleSlots(slotKeys,slotCtx);
+const activeAlias = resolveAccountDisplayAlias(telemetry.account,telemetry.settings);
+patchText(capsuleAliasEl,activeAlias);
+patchAttr(capsuleAliasEl,'title',activeAlias ? telemetry.account?.email || activeAlias : null);
+patchAttr(capsuleAliasEl,'hidden',!activeAlias);
 const updateMode = normalizeClientUpdateMode(
 telemetry.settings?.pluginUpdateMode,
 telemetry.settings?.autoUpdatePlugin

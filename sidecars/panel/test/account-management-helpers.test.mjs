@@ -5,6 +5,10 @@ import {
   normalizeAccountMeta,
 } from '../shared/settings-normalization.mjs';
 import {
+  detectLowQuotaAlert,
+  resolveAccountDisplayAlias,
+} from '../src/core/accountAlerts.js';
+import {
   buildAccountsQuotaMarkdown,
   collectAccountGroups,
   computeMultiAccountStats,
@@ -178,4 +182,36 @@ test('buildAccountsQuotaMarkdown formats multi-account summary table cleanly', (
   assert.equal(md.includes('主力 测试 (main@example.com)'), true);
   assert.equal(md.includes('| 工作 组 | Pro | 当前 | 40% / 70% | 90% / 95% |'), true);
   assert.equal(md.includes('| backup@example.com | - | Free | 备用 | 100% / 100% | - |'), true);
+});
+
+test('resolveAccountDisplayAlias & detectLowQuotaAlert work accurately', () => {
+  const settings = {
+    accountMeta: {
+      'main@example.com': { alias: '主力号', group: '工作', pinned: true },
+    },
+  };
+  const account = { status: 'signedIn', email: 'Main@Example.com' };
+  assert.equal(resolveAccountDisplayAlias(account, settings), '主力号');
+  assert.equal(resolveAccountDisplayAlias({ status: 'signedOut' }, settings), '');
+
+  const alert = detectLowQuotaAlert({
+    account,
+    settings,
+    quotas: {
+      pools: [
+        { poolKey: 'gemini', poolLabel: 'Gemini', remainingPct: 12 },
+        { poolKey: 'claude', poolLabel: 'Claude & GPT', remainingPct: 80 },
+      ],
+    },
+  });
+  assert.equal(alert?.poolKey, 'gemini');
+  assert.equal(alert?.remainingPct, 12);
+  assert.equal(alert?.alias, '主力号');
+
+  const noAlert = detectLowQuotaAlert({
+    account,
+    settings,
+    quotas: { pools: [{ poolKey: 'gemini', remainingPct: 60 }] },
+  });
+  assert.equal(noAlert, null);
 });
