@@ -689,6 +689,7 @@ export function buildBundle(panelDir = PANEL_DIR) {
     'src/views/settings/SettingsGeneralTab.js',
     'src/views/settings/SettingsStructureTab.js',
     'src/views/settings/SettingsSessionsTab.js',
+    'src/views/settings/accountManagementHelpers.js',
     'src/views/settings/SettingsAccountTab.js',
     'src/views/settings/SettingsOtherTab.js',
     'src/components/layout/TopSessionHeader.js',

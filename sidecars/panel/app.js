@@ -2,7 +2,7 @@
 'use strict';
 
 // --- shared/settings-normalization.mjs ---
-const { SUPPORTED_LOCALE_ENTRIES, SUPPORTED_LOCALES, SUPPORTED_LANGUAGES, THEME_ACCENT_KEYS, FONT_SCALE_KEYS, TOPBAR_SLOT_KEYS, DEFAULT_TOPBAR_SLOTS, MIN_TOPBAR_SLOTS, MAX_TOPBAR_SLOTS, DEFAULT_CLI_STATUSLINE_SLOTS, MIN_CLI_STATUSLINE_SLOTS, MAX_CLI_STATUSLINE_SLOTS, CLI_STATUSLINE_PRESETS, OVERVIEW_MODULE_KEYS, DEFAULT_OVERVIEW_MODULES, DEFAULT_HOVER_MODULES, METRIC_CARD_STYLES, HOVER_METRIC_STYLES, DEFAULT_OVERVIEW_METRIC_STYLE, DEFAULT_HOVER_METRIC_STYLE, DEFAULT_HOVER_SYNC_OVERVIEW_METRICS, MAX_LARGE_METRIC_SLOTS, METRIC_GRID_COLS, METRIC_GRID_ROWS, DEFAULT_METRIC_ROWS, DEFAULT_OVERVIEW_METRIC_ROWS, DEFAULT_HOVER_METRIC_ROWS, METRIC_CARD_SIZES, DEFAULT_OVERVIEW_METRIC_SIZES, DEFAULT_HOVER_METRIC_SIZES, METRIC_TEXT_MODES, DEFAULT_METRIC_TEXT_MODE, DEFAULT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_HOVER_METRIC_TEXT_MODE, MAX_OVERVIEW_METRICS, OVERVIEW_METRIC_KEYS, DEFAULT_OVERVIEW_METRICS, DEFAULT_HOVER_METRICS, STEP_TABLE_COLUMN_KEYS, DEFAULT_STEP_TABLE_COLUMNS, DEFAULT_STEP_TOKEN_COMBO_FORMAT, STEP_TOKEN_SEGMENT_ALIASES, POPOVER_WIDTH_MODES, MIN_POPOVER_WIDTH, MAX_POPOVER_WIDTH, DEFAULT_POPOVER_WIDTH, resolveLocaleFromLanguageTag, normalizeLanguageSetting, normalizeThemeAccent, normalizeFontScale, normalizeModelDisplayMode, normalizePopoverWidthMode, normalizePopoverWidth, parseStepTokenComboSegments, normalizeStepTokenComboFormat, normalizePluginUpdateMode, normalizeWindowMountMode, VSCODE_MOUNT_MODES, DEFAULT_VSCODE_MOUNT_MODE, normalizeVsCodeMountMode, normalizeWeeklyLimitMode, normalizeTopbarCapsuleSlots, normalizeCliStatusLineSlots, resolveEffectiveCliStatusLineSlots, normalizeOverviewMetrics, normalizeOverviewModules, normalizeHoverModules, normalizeMetricCardStyle, normalizeOverviewMetricStyle, normalizeHoverMetricStyle, normalizeMetricGridRows, normalizeOverviewMetricRows, normalizeHoverMetricRows, normalizeMetricCardSize, normalizeMetricCardSizes, normalizeOverviewMetricSizes, normalizeHoverMetricSizes, normalizeMetricTextMode, normalizeOverviewMetricTextMode, normalizeHoverMetricTextMode, deriveMetricCardStyleFromLayout, packMetricBentoLayout, normalizeHoverSyncOverviewMetrics, normalizeHoverMetrics, resolveEffectiveMetricMatrixConfig, normalizeStepTableColumns, normalizeStandalonePort, normalizeModernUi, CONTEXT_AGENT_MODES, DEFAULT_CONTEXT_AGENT_MODE, TOPBAR_MULTI_SESSION_MODES, DEFAULT_TOPBAR_MULTI_SESSION_MODE, normalizeTopbarMultiSessionMode, isTopbarMultiSessionVisible, QUOTA_DISPLAY_MODES, DEFAULT_QUOTA_DISPLAY_MODE, normalizeQuotaDisplayMode, ACCOUNT_QUOTA_REFRESH_MINUTES, DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES, normalizeAccountQuotaRefreshMinutes, normalizeContextAgentMode, normalizeExperimentalQuotaReservation, normalizeExperimentalModernUi, normalizeAutoConfigureLaunch, normalizeEnableRemoteSshTelemetry, normalizeDeveloperModeEnabled, normalizeRiskyFeaturesEnabled, isRiskyFeaturesGateOpen, isContextWindowFeatureActive, isAccountSwitchFeatureActive } = (() => {
+const { SUPPORTED_LOCALE_ENTRIES, SUPPORTED_LOCALES, SUPPORTED_LANGUAGES, THEME_ACCENT_KEYS, FONT_SCALE_KEYS, TOPBAR_SLOT_KEYS, DEFAULT_TOPBAR_SLOTS, MIN_TOPBAR_SLOTS, MAX_TOPBAR_SLOTS, DEFAULT_CLI_STATUSLINE_SLOTS, MIN_CLI_STATUSLINE_SLOTS, MAX_CLI_STATUSLINE_SLOTS, CLI_STATUSLINE_PRESETS, OVERVIEW_MODULE_KEYS, DEFAULT_OVERVIEW_MODULES, DEFAULT_HOVER_MODULES, METRIC_CARD_STYLES, HOVER_METRIC_STYLES, DEFAULT_OVERVIEW_METRIC_STYLE, DEFAULT_HOVER_METRIC_STYLE, DEFAULT_HOVER_SYNC_OVERVIEW_METRICS, MAX_LARGE_METRIC_SLOTS, METRIC_GRID_COLS, METRIC_GRID_ROWS, DEFAULT_METRIC_ROWS, DEFAULT_OVERVIEW_METRIC_ROWS, DEFAULT_HOVER_METRIC_ROWS, METRIC_CARD_SIZES, DEFAULT_OVERVIEW_METRIC_SIZES, DEFAULT_HOVER_METRIC_SIZES, METRIC_TEXT_MODES, DEFAULT_METRIC_TEXT_MODE, DEFAULT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_HOVER_METRIC_TEXT_MODE, MAX_OVERVIEW_METRICS, OVERVIEW_METRIC_KEYS, DEFAULT_OVERVIEW_METRICS, DEFAULT_HOVER_METRICS, STEP_TABLE_COLUMN_KEYS, DEFAULT_STEP_TABLE_COLUMNS, DEFAULT_STEP_TOKEN_COMBO_FORMAT, STEP_TOKEN_SEGMENT_ALIASES, POPOVER_WIDTH_MODES, MIN_POPOVER_WIDTH, MAX_POPOVER_WIDTH, DEFAULT_POPOVER_WIDTH, resolveLocaleFromLanguageTag, normalizeLanguageSetting, normalizeThemeAccent, normalizeFontScale, normalizeModelDisplayMode, normalizePopoverWidthMode, normalizePopoverWidth, parseStepTokenComboSegments, normalizeStepTokenComboFormat, normalizePluginUpdateMode, normalizeWindowMountMode, VSCODE_MOUNT_MODES, DEFAULT_VSCODE_MOUNT_MODE, normalizeVsCodeMountMode, normalizeWeeklyLimitMode, normalizeTopbarCapsuleSlots, normalizeCliStatusLineSlots, resolveEffectiveCliStatusLineSlots, normalizeOverviewMetrics, normalizeOverviewModules, normalizeHoverModules, normalizeMetricCardStyle, normalizeOverviewMetricStyle, normalizeHoverMetricStyle, normalizeMetricGridRows, normalizeOverviewMetricRows, normalizeHoverMetricRows, normalizeMetricCardSize, normalizeMetricCardSizes, normalizeOverviewMetricSizes, normalizeHoverMetricSizes, normalizeMetricTextMode, normalizeOverviewMetricTextMode, normalizeHoverMetricTextMode, deriveMetricCardStyleFromLayout, packMetricBentoLayout, normalizeHoverSyncOverviewMetrics, normalizeHoverMetrics, resolveEffectiveMetricMatrixConfig, normalizeStepTableColumns, normalizeStandalonePort, normalizeModernUi, CONTEXT_AGENT_MODES, DEFAULT_CONTEXT_AGENT_MODE, TOPBAR_MULTI_SESSION_MODES, DEFAULT_TOPBAR_MULTI_SESSION_MODE, normalizeTopbarMultiSessionMode, isTopbarMultiSessionVisible, QUOTA_DISPLAY_MODES, DEFAULT_QUOTA_DISPLAY_MODE, normalizeQuotaDisplayMode, ACCOUNT_QUOTA_REFRESH_MINUTES, DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES, normalizeAccountQuotaRefreshMinutes, normalizeContextAgentMode, normalizeExperimentalQuotaReservation, normalizeExperimentalModernUi, normalizeAutoConfigureLaunch, normalizeEnableRemoteSshTelemetry, normalizeDeveloperModeEnabled, normalizeRiskyFeaturesEnabled, isRiskyFeaturesGateOpen, isContextWindowFeatureActive, isAccountSwitchFeatureActive, ACCOUNT_LIST_SORT_MODES, DEFAULT_ACCOUNT_LIST_SORT, normalizeAccountListSort, normalizeAccountMeta } = (() => {
 const SUPPORTED_LOCALE_ENTRIES = Object.freeze([
 Object.freeze({
 locale: 'zh-CN',
@@ -1075,7 +1075,42 @@ return Boolean(
 isRiskyFeaturesGateOpen(settings)&& settings.accountSwitchRiskAccepted === true
 );
 }
-return { SUPPORTED_LOCALE_ENTRIES, SUPPORTED_LOCALES, SUPPORTED_LANGUAGES, THEME_ACCENT_KEYS, FONT_SCALE_KEYS, TOPBAR_SLOT_KEYS, DEFAULT_TOPBAR_SLOTS, MIN_TOPBAR_SLOTS, MAX_TOPBAR_SLOTS, DEFAULT_CLI_STATUSLINE_SLOTS, MIN_CLI_STATUSLINE_SLOTS, MAX_CLI_STATUSLINE_SLOTS, CLI_STATUSLINE_PRESETS, OVERVIEW_MODULE_KEYS, DEFAULT_OVERVIEW_MODULES, DEFAULT_HOVER_MODULES, METRIC_CARD_STYLES, HOVER_METRIC_STYLES, DEFAULT_OVERVIEW_METRIC_STYLE, DEFAULT_HOVER_METRIC_STYLE, DEFAULT_HOVER_SYNC_OVERVIEW_METRICS, MAX_LARGE_METRIC_SLOTS, METRIC_GRID_COLS, METRIC_GRID_ROWS, DEFAULT_METRIC_ROWS, DEFAULT_OVERVIEW_METRIC_ROWS, DEFAULT_HOVER_METRIC_ROWS, METRIC_CARD_SIZES, DEFAULT_OVERVIEW_METRIC_SIZES, DEFAULT_HOVER_METRIC_SIZES, METRIC_TEXT_MODES, DEFAULT_METRIC_TEXT_MODE, DEFAULT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_HOVER_METRIC_TEXT_MODE, MAX_OVERVIEW_METRICS, OVERVIEW_METRIC_KEYS, DEFAULT_OVERVIEW_METRICS, DEFAULT_HOVER_METRICS, STEP_TABLE_COLUMN_KEYS, DEFAULT_STEP_TABLE_COLUMNS, DEFAULT_STEP_TOKEN_COMBO_FORMAT, STEP_TOKEN_SEGMENT_ALIASES, POPOVER_WIDTH_MODES, MIN_POPOVER_WIDTH, MAX_POPOVER_WIDTH, DEFAULT_POPOVER_WIDTH, resolveLocaleFromLanguageTag, normalizeLanguageSetting, normalizeThemeAccent, normalizeFontScale, normalizeModelDisplayMode, normalizePopoverWidthMode, normalizePopoverWidth, parseStepTokenComboSegments, normalizeStepTokenComboFormat, normalizePluginUpdateMode, normalizeWindowMountMode, VSCODE_MOUNT_MODES, DEFAULT_VSCODE_MOUNT_MODE, normalizeVsCodeMountMode, normalizeWeeklyLimitMode, normalizeTopbarCapsuleSlots, normalizeCliStatusLineSlots, resolveEffectiveCliStatusLineSlots, normalizeOverviewMetrics, normalizeOverviewModules, normalizeHoverModules, normalizeMetricCardStyle, normalizeOverviewMetricStyle, normalizeHoverMetricStyle, normalizeMetricGridRows, normalizeOverviewMetricRows, normalizeHoverMetricRows, normalizeMetricCardSize, normalizeMetricCardSizes, normalizeOverviewMetricSizes, normalizeHoverMetricSizes, normalizeMetricTextMode, normalizeOverviewMetricTextMode, normalizeHoverMetricTextMode, deriveMetricCardStyleFromLayout, packMetricBentoLayout, normalizeHoverSyncOverviewMetrics, normalizeHoverMetrics, resolveEffectiveMetricMatrixConfig, normalizeStepTableColumns, normalizeStandalonePort, normalizeModernUi, CONTEXT_AGENT_MODES, DEFAULT_CONTEXT_AGENT_MODE, TOPBAR_MULTI_SESSION_MODES, DEFAULT_TOPBAR_MULTI_SESSION_MODE, normalizeTopbarMultiSessionMode, isTopbarMultiSessionVisible, QUOTA_DISPLAY_MODES, DEFAULT_QUOTA_DISPLAY_MODE, normalizeQuotaDisplayMode, ACCOUNT_QUOTA_REFRESH_MINUTES, DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES, normalizeAccountQuotaRefreshMinutes, normalizeContextAgentMode, normalizeExperimentalQuotaReservation, normalizeExperimentalModernUi, normalizeAutoConfigureLaunch, normalizeEnableRemoteSshTelemetry, normalizeDeveloperModeEnabled, normalizeRiskyFeaturesEnabled, isRiskyFeaturesGateOpen, isContextWindowFeatureActive, isAccountSwitchFeatureActive };
+const ACCOUNT_LIST_SORT_MODES = Object.freeze([
+'default',
+'quota_desc',
+'quota_asc',
+'name',
+]);
+const DEFAULT_ACCOUNT_LIST_SORT = 'default';
+
+function normalizeAccountListSort(raw){
+const val = typeof raw === 'string' ? raw.trim().toLowerCase(): '';
+return ACCOUNT_LIST_SORT_MODES.includes(val)?  (val): DEFAULT_ACCOUNT_LIST_SORT;
+}
+
+function normalizeAccountMeta(raw){
+if(!raw || typeof raw !== 'object' || Array.isArray(raw))return{};
+const out ={};
+let count = 0;
+for(const[rawEmail,entry]of Object.entries(raw)){
+if(count >= 64)break;
+const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase(): '';
+if(!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))continue;
+if(!entry || typeof entry !== 'object' || Array.isArray(entry))continue;
+const alias = typeof entry.alias === 'string' ? entry.alias.trim().slice(0,32): '';
+const group = typeof entry.group === 'string' ? entry.group.trim().slice(0,24): '';
+const pinned = entry.pinned === true;
+if(!alias && !group && !pinned)continue;
+const cleanEntry ={};
+if(alias)cleanEntry.alias = alias;
+if(group)cleanEntry.group = group;
+if(pinned)cleanEntry.pinned = true;
+out[email]= cleanEntry;
+count += 1;
+}
+return out;
+}
+return { SUPPORTED_LOCALE_ENTRIES, SUPPORTED_LOCALES, SUPPORTED_LANGUAGES, THEME_ACCENT_KEYS, FONT_SCALE_KEYS, TOPBAR_SLOT_KEYS, DEFAULT_TOPBAR_SLOTS, MIN_TOPBAR_SLOTS, MAX_TOPBAR_SLOTS, DEFAULT_CLI_STATUSLINE_SLOTS, MIN_CLI_STATUSLINE_SLOTS, MAX_CLI_STATUSLINE_SLOTS, CLI_STATUSLINE_PRESETS, OVERVIEW_MODULE_KEYS, DEFAULT_OVERVIEW_MODULES, DEFAULT_HOVER_MODULES, METRIC_CARD_STYLES, HOVER_METRIC_STYLES, DEFAULT_OVERVIEW_METRIC_STYLE, DEFAULT_HOVER_METRIC_STYLE, DEFAULT_HOVER_SYNC_OVERVIEW_METRICS, MAX_LARGE_METRIC_SLOTS, METRIC_GRID_COLS, METRIC_GRID_ROWS, DEFAULT_METRIC_ROWS, DEFAULT_OVERVIEW_METRIC_ROWS, DEFAULT_HOVER_METRIC_ROWS, METRIC_CARD_SIZES, DEFAULT_OVERVIEW_METRIC_SIZES, DEFAULT_HOVER_METRIC_SIZES, METRIC_TEXT_MODES, DEFAULT_METRIC_TEXT_MODE, DEFAULT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_HOVER_METRIC_TEXT_MODE, MAX_OVERVIEW_METRICS, OVERVIEW_METRIC_KEYS, DEFAULT_OVERVIEW_METRICS, DEFAULT_HOVER_METRICS, STEP_TABLE_COLUMN_KEYS, DEFAULT_STEP_TABLE_COLUMNS, DEFAULT_STEP_TOKEN_COMBO_FORMAT, STEP_TOKEN_SEGMENT_ALIASES, POPOVER_WIDTH_MODES, MIN_POPOVER_WIDTH, MAX_POPOVER_WIDTH, DEFAULT_POPOVER_WIDTH, resolveLocaleFromLanguageTag, normalizeLanguageSetting, normalizeThemeAccent, normalizeFontScale, normalizeModelDisplayMode, normalizePopoverWidthMode, normalizePopoverWidth, parseStepTokenComboSegments, normalizeStepTokenComboFormat, normalizePluginUpdateMode, normalizeWindowMountMode, VSCODE_MOUNT_MODES, DEFAULT_VSCODE_MOUNT_MODE, normalizeVsCodeMountMode, normalizeWeeklyLimitMode, normalizeTopbarCapsuleSlots, normalizeCliStatusLineSlots, resolveEffectiveCliStatusLineSlots, normalizeOverviewMetrics, normalizeOverviewModules, normalizeHoverModules, normalizeMetricCardStyle, normalizeOverviewMetricStyle, normalizeHoverMetricStyle, normalizeMetricGridRows, normalizeOverviewMetricRows, normalizeHoverMetricRows, normalizeMetricCardSize, normalizeMetricCardSizes, normalizeOverviewMetricSizes, normalizeHoverMetricSizes, normalizeMetricTextMode, normalizeOverviewMetricTextMode, normalizeHoverMetricTextMode, deriveMetricCardStyleFromLayout, packMetricBentoLayout, normalizeHoverSyncOverviewMetrics, normalizeHoverMetrics, resolveEffectiveMetricMatrixConfig, normalizeStepTableColumns, normalizeStandalonePort, normalizeModernUi, CONTEXT_AGENT_MODES, DEFAULT_CONTEXT_AGENT_MODE, TOPBAR_MULTI_SESSION_MODES, DEFAULT_TOPBAR_MULTI_SESSION_MODE, normalizeTopbarMultiSessionMode, isTopbarMultiSessionVisible, QUOTA_DISPLAY_MODES, DEFAULT_QUOTA_DISPLAY_MODE, normalizeQuotaDisplayMode, ACCOUNT_QUOTA_REFRESH_MINUTES, DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES, normalizeAccountQuotaRefreshMinutes, normalizeContextAgentMode, normalizeExperimentalQuotaReservation, normalizeExperimentalModernUi, normalizeAutoConfigureLaunch, normalizeEnableRemoteSshTelemetry, normalizeDeveloperModeEnabled, normalizeRiskyFeaturesEnabled, isRiskyFeaturesGateOpen, isContextWindowFeatureActive, isAccountSwitchFeatureActive, ACCOUNT_LIST_SORT_MODES, DEFAULT_ACCOUNT_LIST_SORT, normalizeAccountListSort, normalizeAccountMeta };
 })();
 
 // --- shared/currency-catalog.mjs ---
@@ -2862,6 +2897,35 @@ const I18N_MESSAGES_ZH_CN = Object.freeze({
 'settings.account.win5h': '5 小时',
 'settings.account.winWeekly': '每周',
 'settings.account.trendEmpty': '当前时间范围内暂无配额记录。',
+'settings.account.refreshAll': '刷新全部配额',
+'settings.account.refreshingAll': '正在刷新全部 ({done}/{total})…',
+'settings.account.refreshedAllToast': '全部账号配额已刷新。',
+'settings.account.copySummary': '复制配额汇总',
+'settings.account.copiedSummaryToast': '已复制多账号配额汇总（Markdown）。',
+'settings.account.summaryText': '共 {total} 个账号 · {available} 个有余量 · 最高 5h 余量 {best}',
+'settings.account.recommendSwitch': '推荐切换：{name}（5h 余量 {percent}%）',
+'settings.account.recommendBtn': '切换至此账号',
+'settings.account.searchPlaceholder': '搜索邮箱、别名或分组…',
+'settings.account.sortDefault': '排序：置顶优先',
+'settings.account.sortQuotaDesc': '排序：余量从高到低',
+'settings.account.sortQuotaAsc': '排序：余量从低到高',
+'settings.account.sortName': '排序：名称 A–Z',
+'settings.account.groupAll': '全部分组',
+'settings.account.groupUngrouped': '未分组',
+'settings.account.pin': '置顶账号',
+'settings.account.unpin': '取消置顶',
+'settings.account.pinnedTag': '置顶',
+'settings.account.editMeta': '编辑别名与分组',
+'settings.account.aliasPlaceholder': '别名（如 主力号、工作区）',
+'settings.account.groupPlaceholder': '分组（如 主力、工作、个人）',
+'settings.account.saveMeta': '保存备注',
+'settings.account.cancelMeta': '取消',
+'settings.account.metaSavedToast': '账号备注已保存。',
+'settings.account.filterEmpty': '没有匹配当前筛选条件的账号。',
+'settings.account.batchPlaceholder': '粘贴单个凭证 JSON / Refresh Token，或每行一条批量导入（也支持 JSON 数组）',
+'settings.account.batchHint': '支持单条 OAuth JSON / 1//... Token，或多行 / JSON 数组批量导入。',
+'settings.account.batchResultToast': '已导入 {ok} 个账号，跳过 {fail} 条无效条目。',
+'settings.account.batchAllFailed': '未找到可导入的有效凭证，请检查格式。',
 'settings.saving': '保存中…',
 'settings.saved': '已保存',
 'settings.saveFailed': '保存失败',
@@ -4188,6 +4252,35 @@ const I18N_MESSAGES_ZH_TW = Object.freeze({
 "settings.account.win5h": "5 小時",
 "settings.account.winWeekly": "每週",
 "settings.account.trendEmpty": "目前時間範圍內尚無配額紀錄。",
+"settings.account.refreshAll": "重新整理全部配額",
+"settings.account.refreshingAll": "正在重新整理全部 ({done}/{total})…",
+"settings.account.refreshedAllToast": "全部帳號配額已更新。",
+"settings.account.copySummary": "複製配額彙總",
+"settings.account.copiedSummaryToast": "已複製多帳號配額彙總（Markdown）。",
+"settings.account.summaryText": "共 {total} 個帳號 · {available} 個有餘量 · 最高 5h 餘量 {best}",
+"settings.account.recommendSwitch": "推薦切換：{name}（5h 餘量 {percent}%）",
+"settings.account.recommendBtn": "切換至此帳號",
+"settings.account.searchPlaceholder": "搜尋信箱、別名或分組…",
+"settings.account.sortDefault": "排序：置頂優先",
+"settings.account.sortQuotaDesc": "排序：餘量由高到低",
+"settings.account.sortQuotaAsc": "排序：餘量由低到高",
+"settings.account.sortName": "排序：名稱 A–Z",
+"settings.account.groupAll": "全部分組",
+"settings.account.groupUngrouped": "未分組",
+"settings.account.pin": "置頂帳號",
+"settings.account.unpin": "取消置頂",
+"settings.account.pinnedTag": "置頂",
+"settings.account.editMeta": "編輯別名與分組",
+"settings.account.aliasPlaceholder": "別名（如 主力號、工作區）",
+"settings.account.groupPlaceholder": "分組（如 主力、工作、個人）",
+"settings.account.saveMeta": "儲存備註",
+"settings.account.cancelMeta": "取消",
+"settings.account.metaSavedToast": "帳號備註已儲存。",
+"settings.account.filterEmpty": "沒有符合目前篩選條件的帳號。",
+"settings.account.batchPlaceholder": "貼上單筆憑證 JSON / Refresh Token，或每行一筆批次匯入（亦支援 JSON 陣列）",
+"settings.account.batchHint": "支援單筆 OAuth JSON / 1//... Token，或多行 / JSON 陣列批次匯入。",
+"settings.account.batchResultToast": "已匯入 {ok} 個帳號，略過 {fail} 筆無效項目。",
+"settings.account.batchAllFailed": "未找到可匯入的有效憑證，請檢查格式。",
 "settings.subTab.aria": "控制中心分類切換",
 "settings.saving": "儲存中…",
 "settings.saved": "已儲存",
@@ -5524,6 +5617,35 @@ const I18N_MESSAGES_EN_US = Object.freeze({
 'settings.account.win5h': '5 Hours',
 'settings.account.winWeekly': 'Weekly',
 'settings.account.trendEmpty': 'No quota history recorded in the selected time range.',
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 'settings.subTab.aria': 'Control Center category tabs',
 'settings.saving': 'Saving…',
 'settings.saved': 'Saved',
@@ -6851,6 +6973,35 @@ const I18N_MESSAGES_JA_JP = Object.freeze({
 "settings.account.win5h": "5 時間",
 "settings.account.winWeekly": "週間",
 "settings.account.trendEmpty": "選択した期間にクォータ履歴の記録がありません。",
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 "settings.subTab.aria": "コントロールセンター分類タブ",
 "settings.saving": "保存中…",
 "settings.saved": "保存済み",
@@ -8170,6 +8321,35 @@ const I18N_MESSAGES_KO_KR = Object.freeze({
 "settings.account.win5h": "5시간",
 "settings.account.winWeekly": "주간",
 "settings.account.trendEmpty": "선택한 기간에 기록된 할당량 내역이 없습니다.",
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 "settings.subTab.aria": "제어 센터 카테고리 탭",
 "settings.saving": "저장 중…",
 "settings.saved": "저장됨",
@@ -9489,6 +9669,35 @@ const I18N_MESSAGES_DE_DE = Object.freeze({
 "settings.account.win5h": "5 Stunden",
 "settings.account.winWeekly": "Wöchentlich",
 "settings.account.trendEmpty": "Kein Kontingentverlauf im ausgewählten Zeitraum aufgezeichnet.",
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 "settings.subTab.aria": "Kategorie-Tabs des Kontrollzentrums",
 "settings.saving": "Wird gespeichert…",
 "settings.saved": "Gespeichert",
@@ -10808,6 +11017,35 @@ const I18N_MESSAGES_FR_FR = Object.freeze({
 "settings.account.win5h": "5 heures",
 "settings.account.winWeekly": "Hebdo",
 "settings.account.trendEmpty": "Aucun historique de quota sur la période sélectionnée.",
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 "settings.subTab.aria": "Onglets de catégorie du centre de contrôle",
 "settings.saving": "Enregistrement…",
 "settings.saved": "Enregistré",
@@ -12144,6 +12382,35 @@ const I18N_MESSAGES_VI_VN = Object.freeze({
 'settings.account.win5h': '5 Giờ',
 'settings.account.winWeekly': 'Hàng tuần',
 'settings.account.trendEmpty': 'Chưa có lịch sử quota trong khoảng thời gian đã chọn.',
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 'settings.subTab.aria': 'Các tab trung tâm điều khiển',
 'settings.saving': 'Đang lưu…',
 'settings.saved': 'Đã lưu',
@@ -13488,6 +13755,35 @@ const I18N_MESSAGES_RU_RU = Object.freeze({
 'settings.account.win5h': '5 часов',
 'settings.account.winWeekly': 'Неделя',
 'settings.account.trendEmpty': 'За выбранный период нет записей истории квот.',
+'settings.account.refreshAll': 'Refresh All Quotas',
+'settings.account.refreshingAll': 'Refreshing all ({done}/{total})…',
+'settings.account.refreshedAllToast': 'All account quotas refreshed.',
+'settings.account.copySummary': 'Copy Quota Summary',
+'settings.account.copiedSummaryToast': 'Multi-account quota summary copied (Markdown).',
+'settings.account.summaryText': '{total} accounts · {available} available · Best 5h {best}',
+'settings.account.recommendSwitch': 'Recommended: {name} (5h remaining {percent}%)',
+'settings.account.recommendBtn': 'Switch to this account',
+'settings.account.searchPlaceholder': 'Search email, alias, or group…',
+'settings.account.sortDefault': 'Sort: Pinned first',
+'settings.account.sortQuotaDesc': 'Sort: Highest quota',
+'settings.account.sortQuotaAsc': 'Sort: Lowest quota',
+'settings.account.sortName': 'Sort: Name A–Z',
+'settings.account.groupAll': 'All groups',
+'settings.account.groupUngrouped': 'Ungrouped',
+'settings.account.pin': 'Pin account',
+'settings.account.unpin': 'Unpin account',
+'settings.account.pinnedTag': 'Pinned',
+'settings.account.editMeta': 'Edit alias & group',
+'settings.account.aliasPlaceholder': 'Alias (e.g. Primary, Work)',
+'settings.account.groupPlaceholder': 'Group (e.g. Work, Personal)',
+'settings.account.saveMeta': 'Save',
+'settings.account.cancelMeta': 'Cancel',
+'settings.account.metaSavedToast': 'Account label saved.',
+'settings.account.filterEmpty': 'No accounts match the current filter.',
+'settings.account.batchPlaceholder': 'Paste one OAuth JSON / Refresh Token, or multiple lines / JSON array to batch import',
+'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
+'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
+'settings.account.batchAllFailed': 'No valid credentials found to import.',
 'settings.subTab.aria': 'Вкладки разделов центра управления',
 'settings.saving': 'Сохранение…',
 'settings.saved': 'Сохранено',
@@ -18199,6 +18495,7 @@ normField('stepTokenComboFormat',normalizeStepTokenComboFormat),
 arrayField('stepTableColumns',normalizeStepTableColumns),
 normField('experimentalQuotaReservation',normalizeExperimentalQuotaReservation),
 normField('accountQuotaRefreshMinutes',normalizeAccountQuotaRefreshMinutes),
+normField('accountListSort',normalizeAccountListSort),
 ]);
 
 function buildExportableSettingsJson(settings ={}){
@@ -20794,7 +21091,7 @@ return { fetchHostI18nStatus, refreshHostI18nManifest, selectHostI18nLanguage, u
 })();
 
 // --- src/store/telemetryStore.js ---
-const { extractHostRouteCascadeId, telemetryStore, clearConsumptionRangeCache, clearConversationViewCache, CLIENT_TOPBAR_SLOT_KEYS, DEFAULT_CLIENT_TOPBAR_SLOTS, CLIENT_TOPBAR_MULTI_SESSION_MODES, DEFAULT_CLIENT_TOPBAR_MULTI_SESSION_MODE, DEFAULT_CLIENT_CONTEXT_AGENT_MODE, CLIENT_CLI_STATUSLINE_PRESETS, DEFAULT_CLIENT_CLI_STATUSLINE_SLOTS, CLIENT_OVERVIEW_MODULE_KEYS, DEFAULT_CLIENT_OVERVIEW_MODULES, DEFAULT_CLIENT_HOVER_MODULES, DEFAULT_CLIENT_HOVER_SYNC_OVERVIEW_METRICS, DEFAULT_CLIENT_HOVER_METRIC_STYLE, DEFAULT_CLIENT_HOVER_METRIC_ROWS, DEFAULT_CLIENT_HOVER_METRIC_SIZES, DEFAULT_CLIENT_HOVER_METRIC_TEXT_MODE, DEFAULT_CLIENT_HOVER_METRICS, DEFAULT_CLIENT_OVERVIEW_METRIC_STYLE, DEFAULT_CLIENT_OVERVIEW_METRIC_ROWS, DEFAULT_CLIENT_OVERVIEW_METRIC_SIZES, DEFAULT_CLIENT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_CLIENT_METRIC_ROWS, DEFAULT_CLIENT_METRIC_TEXT_MODE, CLIENT_METRIC_GRID_COLS, CLIENT_METRIC_GRID_ROWS, CLIENT_METRIC_CARD_SIZES, CLIENT_METRIC_TEXT_MODES, MAX_CLIENT_OVERVIEW_METRICS, MAX_CLIENT_LARGE_METRIC_SLOTS, CLIENT_OVERVIEW_METRIC_KEYS, DEFAULT_CLIENT_OVERVIEW_METRICS, CLIENT_STEP_COLUMN_KEYS, DEFAULT_CLIENT_STEP_COLUMNS, DEFAULT_CLIENT_STEP_TOKEN_COMBO_FORMAT, MIN_CLIENT_POPOVER_WIDTH, MAX_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_QUOTA_DISPLAY_MODE, parseClientStepTokenComboSegments, normalizeClientStepTokenComboFormat, normalizeClientPopoverWidthMode, normalizeClientPopoverWidth, normalizeClientModelDisplayMode, normalizeClientTopbarSlots, normalizeClientTopbarMultiSessionMode, isClientTopbarMultiSessionVisible, normalizeClientContextAgentMode, normalizeClientQuotaDisplayMode, normalizeClientExperimentalQuotaReservation, normalizeClientAccountQuotaRefreshMinutes, normalizeClientCliStatusLineSlots, getDefaultCtxInspectorAgentId, resolveOverlayCtxInspectorAgentId, resolveEffectiveClientCliStatusLineSlots, normalizeClientHoverModules, normalizeClientHoverSyncOverviewMetrics, normalizeClientHoverMetricStyle, normalizeClientHoverMetricRows, normalizeClientHoverMetricSizes, normalizeClientHoverMetricTextMode, normalizeClientHoverMetrics, normalizeClientOverviewModules, normalizeClientOverviewMetricStyle, normalizeClientOverviewMetricRows, normalizeClientOverviewMetricSizes, normalizeClientOverviewMetricTextMode, normalizeClientOverviewMetrics, normalizeClientMetricCardSize, normalizeClientMetricCardSizes, normalizeClientMetricGridRows, normalizeClientMetricTextMode, deriveClientMetricCardStyle, packClientMetricBentoLayout, resolveEffectiveClientMetricMatrixConfig, normalizeClientStepColumns, normalizeClientUpdateMode, normalizeClientWindowMountMode, normalizeClientVsCodeMountMode, normalizeClientDisplayCurrency, isEquivalentTelemetry, resetTelemetryForEndpointSwitch, fetchTelemetry, selectConversation, selectConsumptionTimeRange, selectConsumptionCyclePool, prefetchConsumptionPresets, saveSettingsPatch, saveModelContextWindow, resetAllSettings, rebuildTrajectoryCache, triggerCloudSync, triggerFxSync, normalizeClientAutoConfigureLaunch, normalizeClientEnableRemoteSshTelemetry, triggerBridgeHostRelaunch, triggerCliStatusLineAction, fetchSessionMigrationCatalog, fetchQuotaReservationLog, executeSessionMigration, fetchLocalSessionsList, fetchSessionCleanupPreview, deleteLocalSessionsAction, redactLocalLedgerPrivacy, revealLocalSessionPathAction, triggerPluginUpdate, startAsyncTelemetryLoop, stopAsyncTelemetryLoop, resolveHostRouteMatch, resolveScopedConversation, isMacHostPlatform } = (() => {
+const { extractHostRouteCascadeId, telemetryStore, clearConsumptionRangeCache, clearConversationViewCache, CLIENT_TOPBAR_SLOT_KEYS, DEFAULT_CLIENT_TOPBAR_SLOTS, CLIENT_TOPBAR_MULTI_SESSION_MODES, DEFAULT_CLIENT_TOPBAR_MULTI_SESSION_MODE, DEFAULT_CLIENT_CONTEXT_AGENT_MODE, CLIENT_CLI_STATUSLINE_PRESETS, DEFAULT_CLIENT_CLI_STATUSLINE_SLOTS, CLIENT_OVERVIEW_MODULE_KEYS, DEFAULT_CLIENT_OVERVIEW_MODULES, DEFAULT_CLIENT_HOVER_MODULES, DEFAULT_CLIENT_HOVER_SYNC_OVERVIEW_METRICS, DEFAULT_CLIENT_HOVER_METRIC_STYLE, DEFAULT_CLIENT_HOVER_METRIC_ROWS, DEFAULT_CLIENT_HOVER_METRIC_SIZES, DEFAULT_CLIENT_HOVER_METRIC_TEXT_MODE, DEFAULT_CLIENT_HOVER_METRICS, DEFAULT_CLIENT_OVERVIEW_METRIC_STYLE, DEFAULT_CLIENT_OVERVIEW_METRIC_ROWS, DEFAULT_CLIENT_OVERVIEW_METRIC_SIZES, DEFAULT_CLIENT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_CLIENT_METRIC_ROWS, DEFAULT_CLIENT_METRIC_TEXT_MODE, CLIENT_METRIC_GRID_COLS, CLIENT_METRIC_GRID_ROWS, CLIENT_METRIC_CARD_SIZES, CLIENT_METRIC_TEXT_MODES, MAX_CLIENT_OVERVIEW_METRICS, MAX_CLIENT_LARGE_METRIC_SLOTS, CLIENT_OVERVIEW_METRIC_KEYS, DEFAULT_CLIENT_OVERVIEW_METRICS, CLIENT_STEP_COLUMN_KEYS, DEFAULT_CLIENT_STEP_COLUMNS, DEFAULT_CLIENT_STEP_TOKEN_COMBO_FORMAT, MIN_CLIENT_POPOVER_WIDTH, MAX_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_QUOTA_DISPLAY_MODE, parseClientStepTokenComboSegments, normalizeClientStepTokenComboFormat, normalizeClientPopoverWidthMode, normalizeClientPopoverWidth, normalizeClientModelDisplayMode, normalizeClientTopbarSlots, normalizeClientTopbarMultiSessionMode, isClientTopbarMultiSessionVisible, normalizeClientContextAgentMode, normalizeClientQuotaDisplayMode, normalizeClientExperimentalQuotaReservation, normalizeClientAccountQuotaRefreshMinutes, normalizeClientAccountListSort, normalizeClientAccountMeta, normalizeClientCliStatusLineSlots, getDefaultCtxInspectorAgentId, resolveOverlayCtxInspectorAgentId, resolveEffectiveClientCliStatusLineSlots, normalizeClientHoverModules, normalizeClientHoverSyncOverviewMetrics, normalizeClientHoverMetricStyle, normalizeClientHoverMetricRows, normalizeClientHoverMetricSizes, normalizeClientHoverMetricTextMode, normalizeClientHoverMetrics, normalizeClientOverviewModules, normalizeClientOverviewMetricStyle, normalizeClientOverviewMetricRows, normalizeClientOverviewMetricSizes, normalizeClientOverviewMetricTextMode, normalizeClientOverviewMetrics, normalizeClientMetricCardSize, normalizeClientMetricCardSizes, normalizeClientMetricGridRows, normalizeClientMetricTextMode, deriveClientMetricCardStyle, packClientMetricBentoLayout, resolveEffectiveClientMetricMatrixConfig, normalizeClientStepColumns, normalizeClientUpdateMode, normalizeClientWindowMountMode, normalizeClientVsCodeMountMode, normalizeClientDisplayCurrency, isEquivalentTelemetry, resetTelemetryForEndpointSwitch, fetchTelemetry, selectConversation, selectConsumptionTimeRange, selectConsumptionCyclePool, prefetchConsumptionPresets, saveSettingsPatch, saveModelContextWindow, resetAllSettings, rebuildTrajectoryCache, triggerCloudSync, triggerFxSync, normalizeClientAutoConfigureLaunch, normalizeClientEnableRemoteSshTelemetry, triggerBridgeHostRelaunch, triggerCliStatusLineAction, fetchSessionMigrationCatalog, fetchQuotaReservationLog, executeSessionMigration, fetchLocalSessionsList, fetchSessionCleanupPreview, deleteLocalSessionsAction, redactLocalLedgerPrivacy, revealLocalSessionPathAction, triggerPluginUpdate, startAsyncTelemetryLoop, stopAsyncTelemetryLoop, resolveHostRouteMatch, resolveScopedConversation, isMacHostPlatform } = (() => {
 const CASCADE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function extractHostRouteCascadeId(){
@@ -21254,6 +21551,8 @@ const normalizeClientContextAgentMode = normalizeContextAgentMode;
 const normalizeClientQuotaDisplayMode = normalizeQuotaDisplayMode;
 const normalizeClientExperimentalQuotaReservation = normalizeExperimentalQuotaReservation;
 const normalizeClientAccountQuotaRefreshMinutes = normalizeAccountQuotaRefreshMinutes;
+const normalizeClientAccountListSort = normalizeAccountListSort;
+const normalizeClientAccountMeta = normalizeAccountMeta;
 const normalizeClientCliStatusLineSlots = normalizeCliStatusLineSlots;
 
 function getDefaultCtxInspectorAgentId(settings){
@@ -21449,6 +21748,18 @@ return false;
 if(
 normalizeClientAccountQuotaRefreshMinutes(pSet?.accountQuotaRefreshMinutes)!==
 normalizeClientAccountQuotaRefreshMinutes(nSet?.accountQuotaRefreshMinutes)
+){
+return false;
+}
+if(
+normalizeClientAccountListSort(pSet?.accountListSort)!==
+normalizeClientAccountListSort(nSet?.accountListSort)
+){
+return false;
+}
+if(
+JSON.stringify(normalizeClientAccountMeta(pSet?.accountMeta))!==
+JSON.stringify(normalizeClientAccountMeta(nSet?.accountMeta))
 ){
 return false;
 }
@@ -22856,6 +23167,12 @@ safePatch.accountQuotaRefreshMinutes = normalizeClientAccountQuotaRefreshMinutes
 safePatch.accountQuotaRefreshMinutes
 );
 }
+if(Object.prototype.hasOwnProperty.call(safePatch,'accountListSort')){
+safePatch.accountListSort = normalizeClientAccountListSort(safePatch.accountListSort);
+}
+if(Object.prototype.hasOwnProperty.call(safePatch,'accountMeta')){
+safePatch.accountMeta = normalizeClientAccountMeta(safePatch.accountMeta);
+}
 if(Object.prototype.hasOwnProperty.call(safePatch,'developerModeEnabled')){
 safePatch.developerModeEnabled = normalizeDeveloperModeEnabled(safePatch.developerModeEnabled);
 if(!safePatch.developerModeEnabled){
@@ -23690,7 +24007,7 @@ return /\b(?:mac|darwin)\b|macintosh|mac\s*os/i.test(ua);
 }
 return false;
 }
-return { extractHostRouteCascadeId, telemetryStore, clearConsumptionRangeCache, clearConversationViewCache, CLIENT_TOPBAR_SLOT_KEYS, DEFAULT_CLIENT_TOPBAR_SLOTS, CLIENT_TOPBAR_MULTI_SESSION_MODES, DEFAULT_CLIENT_TOPBAR_MULTI_SESSION_MODE, DEFAULT_CLIENT_CONTEXT_AGENT_MODE, CLIENT_CLI_STATUSLINE_PRESETS, DEFAULT_CLIENT_CLI_STATUSLINE_SLOTS, CLIENT_OVERVIEW_MODULE_KEYS, DEFAULT_CLIENT_OVERVIEW_MODULES, DEFAULT_CLIENT_HOVER_MODULES, DEFAULT_CLIENT_HOVER_SYNC_OVERVIEW_METRICS, DEFAULT_CLIENT_HOVER_METRIC_STYLE, DEFAULT_CLIENT_HOVER_METRIC_ROWS, DEFAULT_CLIENT_HOVER_METRIC_SIZES, DEFAULT_CLIENT_HOVER_METRIC_TEXT_MODE, DEFAULT_CLIENT_HOVER_METRICS, DEFAULT_CLIENT_OVERVIEW_METRIC_STYLE, DEFAULT_CLIENT_OVERVIEW_METRIC_ROWS, DEFAULT_CLIENT_OVERVIEW_METRIC_SIZES, DEFAULT_CLIENT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_CLIENT_METRIC_ROWS, DEFAULT_CLIENT_METRIC_TEXT_MODE, CLIENT_METRIC_GRID_COLS, CLIENT_METRIC_GRID_ROWS, CLIENT_METRIC_CARD_SIZES, CLIENT_METRIC_TEXT_MODES, MAX_CLIENT_OVERVIEW_METRICS, MAX_CLIENT_LARGE_METRIC_SLOTS, CLIENT_OVERVIEW_METRIC_KEYS, DEFAULT_CLIENT_OVERVIEW_METRICS, CLIENT_STEP_COLUMN_KEYS, DEFAULT_CLIENT_STEP_COLUMNS, DEFAULT_CLIENT_STEP_TOKEN_COMBO_FORMAT, MIN_CLIENT_POPOVER_WIDTH, MAX_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_QUOTA_DISPLAY_MODE, parseClientStepTokenComboSegments, normalizeClientStepTokenComboFormat, normalizeClientPopoverWidthMode, normalizeClientPopoverWidth, normalizeClientModelDisplayMode, normalizeClientTopbarSlots, normalizeClientTopbarMultiSessionMode, isClientTopbarMultiSessionVisible, normalizeClientContextAgentMode, normalizeClientQuotaDisplayMode, normalizeClientExperimentalQuotaReservation, normalizeClientAccountQuotaRefreshMinutes, normalizeClientCliStatusLineSlots, getDefaultCtxInspectorAgentId, resolveOverlayCtxInspectorAgentId, resolveEffectiveClientCliStatusLineSlots, normalizeClientHoverModules, normalizeClientHoverSyncOverviewMetrics, normalizeClientHoverMetricStyle, normalizeClientHoverMetricRows, normalizeClientHoverMetricSizes, normalizeClientHoverMetricTextMode, normalizeClientHoverMetrics, normalizeClientOverviewModules, normalizeClientOverviewMetricStyle, normalizeClientOverviewMetricRows, normalizeClientOverviewMetricSizes, normalizeClientOverviewMetricTextMode, normalizeClientOverviewMetrics, normalizeClientMetricCardSize, normalizeClientMetricCardSizes, normalizeClientMetricGridRows, normalizeClientMetricTextMode, deriveClientMetricCardStyle, packClientMetricBentoLayout, resolveEffectiveClientMetricMatrixConfig, normalizeClientStepColumns, normalizeClientUpdateMode, normalizeClientWindowMountMode, normalizeClientVsCodeMountMode, normalizeClientDisplayCurrency, isEquivalentTelemetry, resetTelemetryForEndpointSwitch, fetchTelemetry, selectConversation, selectConsumptionTimeRange, selectConsumptionCyclePool, prefetchConsumptionPresets, saveSettingsPatch, saveModelContextWindow, resetAllSettings, rebuildTrajectoryCache, triggerCloudSync, triggerFxSync, normalizeClientAutoConfigureLaunch, normalizeClientEnableRemoteSshTelemetry, triggerBridgeHostRelaunch, triggerCliStatusLineAction, fetchSessionMigrationCatalog, fetchQuotaReservationLog, executeSessionMigration, fetchLocalSessionsList, fetchSessionCleanupPreview, deleteLocalSessionsAction, redactLocalLedgerPrivacy, revealLocalSessionPathAction, triggerPluginUpdate, startAsyncTelemetryLoop, stopAsyncTelemetryLoop, resolveHostRouteMatch, resolveScopedConversation, isMacHostPlatform };
+return { extractHostRouteCascadeId, telemetryStore, clearConsumptionRangeCache, clearConversationViewCache, CLIENT_TOPBAR_SLOT_KEYS, DEFAULT_CLIENT_TOPBAR_SLOTS, CLIENT_TOPBAR_MULTI_SESSION_MODES, DEFAULT_CLIENT_TOPBAR_MULTI_SESSION_MODE, DEFAULT_CLIENT_CONTEXT_AGENT_MODE, CLIENT_CLI_STATUSLINE_PRESETS, DEFAULT_CLIENT_CLI_STATUSLINE_SLOTS, CLIENT_OVERVIEW_MODULE_KEYS, DEFAULT_CLIENT_OVERVIEW_MODULES, DEFAULT_CLIENT_HOVER_MODULES, DEFAULT_CLIENT_HOVER_SYNC_OVERVIEW_METRICS, DEFAULT_CLIENT_HOVER_METRIC_STYLE, DEFAULT_CLIENT_HOVER_METRIC_ROWS, DEFAULT_CLIENT_HOVER_METRIC_SIZES, DEFAULT_CLIENT_HOVER_METRIC_TEXT_MODE, DEFAULT_CLIENT_HOVER_METRICS, DEFAULT_CLIENT_OVERVIEW_METRIC_STYLE, DEFAULT_CLIENT_OVERVIEW_METRIC_ROWS, DEFAULT_CLIENT_OVERVIEW_METRIC_SIZES, DEFAULT_CLIENT_OVERVIEW_METRIC_TEXT_MODE, DEFAULT_CLIENT_METRIC_ROWS, DEFAULT_CLIENT_METRIC_TEXT_MODE, CLIENT_METRIC_GRID_COLS, CLIENT_METRIC_GRID_ROWS, CLIENT_METRIC_CARD_SIZES, CLIENT_METRIC_TEXT_MODES, MAX_CLIENT_OVERVIEW_METRICS, MAX_CLIENT_LARGE_METRIC_SLOTS, CLIENT_OVERVIEW_METRIC_KEYS, DEFAULT_CLIENT_OVERVIEW_METRICS, CLIENT_STEP_COLUMN_KEYS, DEFAULT_CLIENT_STEP_COLUMNS, DEFAULT_CLIENT_STEP_TOKEN_COMBO_FORMAT, MIN_CLIENT_POPOVER_WIDTH, MAX_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_POPOVER_WIDTH, DEFAULT_CLIENT_QUOTA_DISPLAY_MODE, parseClientStepTokenComboSegments, normalizeClientStepTokenComboFormat, normalizeClientPopoverWidthMode, normalizeClientPopoverWidth, normalizeClientModelDisplayMode, normalizeClientTopbarSlots, normalizeClientTopbarMultiSessionMode, isClientTopbarMultiSessionVisible, normalizeClientContextAgentMode, normalizeClientQuotaDisplayMode, normalizeClientExperimentalQuotaReservation, normalizeClientAccountQuotaRefreshMinutes, normalizeClientAccountListSort, normalizeClientAccountMeta, normalizeClientCliStatusLineSlots, getDefaultCtxInspectorAgentId, resolveOverlayCtxInspectorAgentId, resolveEffectiveClientCliStatusLineSlots, normalizeClientHoverModules, normalizeClientHoverSyncOverviewMetrics, normalizeClientHoverMetricStyle, normalizeClientHoverMetricRows, normalizeClientHoverMetricSizes, normalizeClientHoverMetricTextMode, normalizeClientHoverMetrics, normalizeClientOverviewModules, normalizeClientOverviewMetricStyle, normalizeClientOverviewMetricRows, normalizeClientOverviewMetricSizes, normalizeClientOverviewMetricTextMode, normalizeClientOverviewMetrics, normalizeClientMetricCardSize, normalizeClientMetricCardSizes, normalizeClientMetricGridRows, normalizeClientMetricTextMode, deriveClientMetricCardStyle, packClientMetricBentoLayout, resolveEffectiveClientMetricMatrixConfig, normalizeClientStepColumns, normalizeClientUpdateMode, normalizeClientWindowMountMode, normalizeClientVsCodeMountMode, normalizeClientDisplayCurrency, isEquivalentTelemetry, resetTelemetryForEndpointSwitch, fetchTelemetry, selectConversation, selectConsumptionTimeRange, selectConsumptionCyclePool, prefetchConsumptionPresets, saveSettingsPatch, saveModelContextWindow, resetAllSettings, rebuildTrajectoryCache, triggerCloudSync, triggerFxSync, normalizeClientAutoConfigureLaunch, normalizeClientEnableRemoteSshTelemetry, triggerBridgeHostRelaunch, triggerCliStatusLineAction, fetchSessionMigrationCatalog, fetchQuotaReservationLog, executeSessionMigration, fetchLocalSessionsList, fetchSessionCleanupPreview, deleteLocalSessionsAction, redactLocalLedgerPrivacy, revealLocalSessionPathAction, triggerPluginUpdate, startAsyncTelemetryLoop, stopAsyncTelemetryLoop, resolveHostRouteMatch, resolveScopedConversation, isMacHostPlatform };
 })();
 
 // --- src/components/ui/TopLongPillNav.js ---
@@ -49894,6 +50211,318 @@ refreshLabels,
 return { SettingsSessionsTab };
 })();
 
+// --- src/views/settings/accountManagementHelpers.js ---
+const { extractAccountQuotaSummary, collectAccountGroups, filterAndSortBackupAccounts, findBestSwitchRecommendation, computeMultiAccountStats, parseBatchCredentialInputs, buildAccountsQuotaMarkdown } = (() => {
+function extractAccountQuotaSummary(pools){
+const list = Array.isArray(pools)? pools :[];
+let gemini5h = null;
+let geminiWeekly = null;
+let claude5h = null;
+let claudeWeekly = null;
+let min5h = null;
+let minWeekly = null;
+let sum5h = 0;
+let count5h = 0;
+let sumWk = 0;
+let countWk = 0;
+let earliestResetMs = Infinity;
+let earliestResetTime = '';
+for(const pool of list){
+if(!pool || typeof pool !== 'object')continue;
+const key = String(pool.poolKey || pool.poolLabel || '').toLowerCase();
+const rem5h = Number(pool.remainingPct);
+const remWk = Number(pool.weeklyRemainingPct);
+if(Number.isFinite(rem5h)){
+sum5h += rem5h;
+count5h += 1;
+if(min5h === null || rem5h < min5h)min5h = rem5h;
+if(key === 'gemini' ||(gemini5h === null && key.includes('gemini')&& !key.includes('argon')&& !key.includes('carbon'))){
+gemini5h = rem5h;
+}
+if(key.includes('claude')|| key.includes('gpt')){
+if(claude5h === null)claude5h = rem5h;
+}
+}
+if(Number.isFinite(remWk)){
+sumWk += remWk;
+countWk += 1;
+if(minWeekly === null || remWk < minWeekly)minWeekly = remWk;
+if(key === 'gemini' ||(geminiWeekly === null && key.includes('gemini')&& !key.includes('argon')&& !key.includes('carbon'))){
+geminiWeekly = remWk;
+}
+if(key.includes('claude')|| key.includes('gpt')){
+if(claudeWeekly === null)claudeWeekly = remWk;
+}
+}
+for(const iso of[pool.resetTime,pool.weeklyResetTime]){
+if(!iso)continue;
+const ms = Date.parse(iso);
+if(Number.isFinite(ms)&& ms > Date.now()&& ms < earliestResetMs){
+earliestResetMs = ms;
+earliestResetTime = iso;
+}
+}
+}
+const avg5h = count5h > 0 ? sum5h / count5h : null;
+const avgWk = countWk > 0 ? sumWk / countWk : null;
+const primary5h = gemini5h !== null ? gemini5h : avg5h;
+const primaryWk = geminiWeekly !== null ? geminiWeekly : avgWk;
+
+let score = -1;
+if(primary5h !== null && primaryWk !== null){
+score = primary5h * 0.7 + primaryWk * 0.3;
+} else if(primary5h !== null){
+score = primary5h;
+} else if(primaryWk !== null){
+score = primaryWk;
+}
+const hasData = count5h > 0 || countWk > 0;
+const hasAvailableQuota =
+(primary5h !== null && primary5h > 0)||
+(primaryWk !== null && primaryWk > 0)||
+(count5h > 0 && sum5h > 0)||
+(countWk > 0 && sumWk > 0);
+return{
+hasData,
+hasAvailableQuota,
+gemini5h,
+geminiWeekly,
+claude5h,
+claudeWeekly,
+min5h,
+minWeekly,
+primary5h,
+primaryWk,
+score,
+earliestResetTime,
+};
+}
+
+function collectAccountGroups(emails,accountMeta ={}){
+const seen = new Set();
+const groups =[];
+for(const email of Array.isArray(emails)? emails :[]){
+const group = String(accountMeta?.[email]?.group || '').trim();
+if(group && !seen.has(group)){
+seen.add(group);
+groups.push(group);
+}
+}
+return groups;
+}
+
+function filterAndSortBackupAccounts(
+entries,
+{accountMeta ={},searchQuery = '',groupFilter = 'all',sortBy = 'default',savedQuotas = new Map()} ={}
+){
+const query = String(searchQuery || '').trim().toLowerCase();
+const filter = String(groupFilter || 'all').trim();
+const filtered =(Array.isArray(entries)? entries :[]).filter((entry)=>{
+const meta = accountMeta?.[entry.email]||{};
+const group = String(meta.group || '').trim();
+if(filter === '__ungrouped__'){
+if(group)return false;
+} else if(filter && filter !== 'all'){
+if(group !== filter)return false;
+}
+if(query){
+const emailMatch = entry.email.toLowerCase().includes(query);
+const aliasMatch = String(meta.alias || '').toLowerCase().includes(query);
+const groupMatch = group.toLowerCase().includes(query);
+if(!emailMatch && !aliasMatch && !groupMatch)return false;
+}
+return true;
+});
+if(sortBy === 'default'){
+return filtered
+.map((entry,idx)=>({entry,idx,pinned: Boolean(accountMeta?.[entry.email]?.pinned)}))
+.sort((a,b)=>(a.pinned === b.pinned ? a.idx - b.idx : a.pinned ? -1 : 1))
+.map((item)=> item.entry);
+}
+return filtered
+.map((entry,idx)=>{
+const meta = accountMeta?.[entry.email]||{};
+const cached = savedQuotas instanceof Map ? savedQuotas.get(entry.email): savedQuotas?.[entry.email];
+const summary = extractAccountQuotaSummary(cached?.pools);
+const displayName =(meta.alias || entry.email).toLowerCase();
+return{
+entry,
+idx,
+pinned: Boolean(meta.pinned),
+score: summary.score,
+displayName,
+};
+})
+.sort((a,b)=>{
+if(a.pinned !== b.pinned)return a.pinned ? -1 : 1;
+if(sortBy === 'quota_desc'){
+if(b.score !== a.score)return b.score - a.score;
+} else if(sortBy === 'quota_asc'){
+const aScore = a.score < 0 ? Infinity : a.score;
+const bScore = b.score < 0 ? Infinity : b.score;
+if(aScore !== bScore)return aScore - bScore;
+} else if(sortBy === 'name'){
+const cmp = a.displayName.localeCompare(b.displayName);
+if(cmp !== 0)return cmp;
+}
+return a.idx - b.idx;
+})
+.map((item)=> item.entry);
+}
+
+function findBestSwitchRecommendation(backupEntries,savedQuotas,accountMeta ={}){
+let best = null;
+for(const entry of Array.isArray(backupEntries)? backupEntries :[]){
+const cached = savedQuotas instanceof Map ? savedQuotas.get(entry.email): null;
+const summary = extractAccountQuotaSummary(cached?.pools);
+if(!summary.hasData || !summary.hasAvailableQuota || summary.score <= 0)continue;
+const meta = accountMeta?.[entry.email]||{};
+if(
+!best ||
+summary.score > best.score ||
+(summary.score === best.score && meta.pinned && !best.pinned)
+){
+best ={
+email: entry.email,
+alias: meta.alias || '',
+group: meta.group || '',
+pinned: Boolean(meta.pinned),
+primary5h: summary.primary5h,
+primaryWk: summary.primaryWk,
+score: summary.score,
+};
+}
+}
+return best;
+}
+
+function computeMultiAccountStats({activeEmail,activeQuotas,backupEmails,savedQuotas}){
+const allEmails =[];
+if(activeEmail)allEmails.push(activeEmail);
+for(const addr of Array.isArray(backupEmails)? backupEmails :[]){
+if(addr && addr !== activeEmail && !allEmails.includes(addr)){
+allEmails.push(addr);
+}
+}
+let availableCount = 0;
+let knownQuotaCount = 0;
+let best5h = null;
+for(const addr of allEmails){
+const pools = addr === activeEmail ? activeQuotas?.pools : savedQuotas?.get(addr)?.pools;
+const summary = extractAccountQuotaSummary(pools);
+if(!summary.hasData)continue;
+knownQuotaCount += 1;
+if(summary.hasAvailableQuota)availableCount += 1;
+if(summary.primary5h !== null &&(best5h === null || summary.primary5h > best5h)){
+best5h = summary.primary5h;
+}
+}
+return{
+totalAccounts: allEmails.length,
+knownQuotaCount,
+availableCount,
+best5h,
+};
+}
+
+function parseBatchCredentialInputs(rawInput){
+const text = String(rawInput || '').replace(/^\uFEFF/,'').trim();
+if(!text)return[];
+if(text.startsWith('[')){
+try{
+const parsed = JSON.parse(text);
+if(Array.isArray(parsed)){
+const items =[];
+for(const item of parsed){
+if(typeof item === 'string' && item.trim()){
+items.push(item.trim());
+} else if(item && typeof item === 'object' && !Array.isArray(item)){
+items.push(JSON.stringify(item));
+}
+}
+return Array.from(new Set(items));
+}
+} catch{
+
+}
+}
+if(text.startsWith('{')){
+try{
+const parsed = JSON.parse(text);
+if(parsed && typeof parsed === 'object' && !Array.isArray(parsed)){
+return[text];
+}
+} catch{
+
+}
+}
+const lines = text
+.split(/\r?\n/)
+.map((line)=> line.trim())
+.filter((line)=> line && !line.startsWith('#')&& !line.startsWith('//'));
+return Array.from(new Set(lines));
+}
+function fmtPctText(val){
+return Number.isFinite(val)? `${+Number(val).toFixed(1)}%` : '-';
+}
+
+function buildAccountsQuotaMarkdown({
+activeEmail,
+activeQuotas,
+activeTierBadge,
+backupEmails,
+savedQuotas,
+accountMeta ={},
+labels ={},
+}){
+const rows =[];
+const allEmails =[];
+if(activeEmail)allEmails.push(activeEmail);
+for(const addr of Array.isArray(backupEmails)? backupEmails :[]){
+if(addr && addr !== activeEmail && !allEmails.includes(addr)){
+allEmails.push(addr);
+}
+}
+for(const addr of allEmails){
+const isActive = addr === activeEmail;
+const meta = accountMeta?.[addr]||{};
+const cached = isActive ? null : savedQuotas?.get(addr);
+const pools = isActive ? activeQuotas?.pools : cached?.pools;
+const summary = extractAccountQuotaSummary(pools);
+const tier = isActive
+? activeTierBadge || '-'
+: cached?.tierName || cached?.tierId
+? formatAccountTierBadge({
+tierId: cached.tierId,
+tierName: cached.tierName,
+tierMultiplier: cached.tierMultiplier,
+})|| '-'
+: '-';
+const nameCell = meta.alias ? `${meta.alias} (${addr})` : addr;
+const groupCell = meta.group || '-';
+const stateCell = isActive ? labels.active || 'Active' : labels.backup || 'Backup';
+const geminiCell =
+summary.gemini5h !== null || summary.geminiWeekly !== null
+? `${fmtPctText(summary.gemini5h)} / ${fmtPctText(summary.geminiWeekly)}`
+: '-';
+const claudeCell =
+summary.claude5h !== null || summary.claudeWeekly !== null
+? `${fmtPctText(summary.claude5h)} / ${fmtPctText(summary.claudeWeekly)}`
+: '-';
+rows.push(`| ${nameCell} | ${groupCell} | ${tier} | ${stateCell} | ${geminiCell} | ${claudeCell} |`);
+}
+const header =[
+`# ${labels.title || 'Antigravity Multi-Account Quota Summary'}`,
+'',
+`| ${labels.colAccount || 'Account'} | ${labels.colGroup || 'Group'} | ${labels.colTier || 'Tier'} | ${labels.colState || 'State'} | ${labels.colGemini || 'Gemini (5h / 7d)'} | ${labels.colClaude || 'Claude & GPT (5h / 7d)'} |`,
+'| :--- | :--- | :--- | :--- | :--- | :--- |',
+...rows,
+];
+return header.join('\n');
+}
+return { extractAccountQuotaSummary, collectAccountGroups, filterAndSortBackupAccounts, findBestSwitchRecommendation, computeMultiAccountStats, parseBatchCredentialInputs, buildAccountsQuotaMarkdown };
+})();
+
 // --- src/views/settings/SettingsAccountTab.js ---
 const { SettingsAccountTab } = (() => {
 const key =(name)=> `settings.account.${name}`;
@@ -49929,6 +50558,7 @@ const okToastKeys = new Set([
 'saved','removed','switched',
 'pwdEnabledToast','pwdChangedToast','pwdDisabledToast',
 'vaultUnlockedToast','vaultLockedToast','vaultResetToast',
+'refreshedAllToast','copiedSummaryToast','metaSavedToast',
 ]);
 function getAccountRefreshOptions(){
 return[
@@ -49946,6 +50576,14 @@ function getPwdModeOptions(){
 return[
 {value: 'change',label: t(key('pwdTabChange'))},
 {value: 'disable',label: t(key('pwdTabDisable'))},
+];
+}
+function getAccountSortOptions(){
+return[
+{value: 'default',label: t(key('sortDefault'))},
+{value: 'quota_desc',label: t(key('sortQuotaDesc'))},
+{value: 'quota_asc',label: t(key('sortQuotaAsc'))},
+{value: 'name',label: t(key('sortName'))},
 ];
 }
 function formatValidCountdown(isoTime){
@@ -50062,6 +50700,16 @@ let quotas = null;
 let refreshMinutes = normalizeAccountQuotaRefreshMinutes(
 initialSettings?.accountQuotaRefreshMinutes ?? DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES
 );
+let accountListSort = normalizeAccountListSort(
+initialSettings?.accountListSort ?? DEFAULT_ACCOUNT_LIST_SORT
+);
+let accountMeta = normalizeAccountMeta(initialSettings?.accountMeta);
+let searchQuery = '';
+let groupFilter = 'all';
+let editingMetaEmail = '';
+let refreshAllProgress = null;
+let customToast = null;
+let customToastTimer = null;
 let draftRiskAccepted = Boolean(initialSettings?.accountSwitchRiskAccepted);
 let acceptingRisk = false;
 let riskLockedFromServer = warmAccountCache ? Boolean(warmAccountCache.riskLocked): true;
@@ -50139,6 +50787,9 @@ if(statusClearTimer){
 clearTimeout(statusClearTimer);
 statusClearTimer = null;
 }
+if(nextStatus){
+clearCustomToast();
+}
 status = nextStatus;
 if(nextStatus && autoClearMs > 0){
 statusClearTimer = setTimeout(()=>{
@@ -50148,6 +50799,109 @@ status = '';
 render();
 }
 },autoClearMs);
+}
+}
+function clearCustomToast(){
+if(customToastTimer){
+clearTimeout(customToastTimer);
+customToastTimer = null;
+}
+customToast = null;
+}
+function setCustomToast(text,tone = 'ok',autoClearMs = 3200){
+clearCustomToast();
+if(!text)return;
+if(statusClearTimer){
+clearTimeout(statusClearTimer);
+statusClearTimer = null;
+}
+status = '';
+customToast ={text,tone};
+if(autoClearMs > 0){
+customToastTimer = setTimeout(()=>{
+customToastTimer = null;
+if(!disposed && customToast?.text === text){
+customToast = null;
+render();
+}
+},autoClearMs);
+}
+}
+async function updateAccountMeta(email,patch){
+const addr = String(email || '').trim().toLowerCase();
+if(!addr)return;
+const prev = accountMeta?.[addr]||{};
+const nextMap = normalizeAccountMeta({
+...accountMeta,
+[addr]:{...prev,...patch},
+});
+accountMeta = nextMap;
+render();
+try{
+await saveSettingsPatch({accountMeta: nextMap});
+} catch{
+
+}
+}
+async function forceRefreshAllQuotas(){
+if(operation || refreshAllProgress || !draftRiskAccepted || isVaultLocked())return;
+const activeEmail = resolveActiveEmail();
+const targets = accounts.filter((addr)=> addr && addr !== activeEmail);
+if(targets.length === 0)return;
+refreshAllProgress ={done: 0,total: targets.length};
+render();
+const BATCH_SIZE = 3;
+try{
+for(let i = 0;i < targets.length;i += BATCH_SIZE){
+if(disposed || operation === 'switch' || !draftRiskAccepted || isVaultLocked())break;
+const batch = targets.slice(i,i + BATCH_SIZE);
+await Promise.all(
+batch.map(async(addr)=>{
+await refreshQuota(addr,true);
+if(refreshAllProgress){
+refreshAllProgress ={
+done: Math.min(refreshAllProgress.total,refreshAllProgress.done + 1),
+total: refreshAllProgress.total,
+};
+if(!disposed)render();
+}
+})
+);
+}
+if(!disposed){
+setTransientStatus('refreshedAllToast',2400);
+}
+} finally{
+refreshAllProgress = null;
+if(!disposed)render();
+}
+}
+async function copyMultiAccountSummary(){
+const activeEmail = resolveActiveEmail();
+const activeTierBadge =
+account?.status === 'signedIn' &&(account?.tierName || account?.planName)
+? formatAccountTierBadge(account)
+: '';
+const markdown = buildAccountsQuotaMarkdown({
+activeEmail,
+activeQuotas: quotas,
+activeTierBadge,
+backupEmails: accounts,
+savedQuotas,
+accountMeta,
+labels:{
+active: t(key('active')),
+backup: t(key('pinnedTag')),
+},
+});
+try{
+if(navigator?.clipboard?.writeText){
+await navigator.clipboard.writeText(markdown);
+setTransientStatus('copiedSummaryToast',2400);
+render();
+}
+} catch{
+
 }
 }
 function clearLoginDismissTimer(){
@@ -50290,6 +51044,27 @@ onClick:()=> request('list'),
 },
 [createSvgIcon('refresh',{size: 13})]
 );
+const refreshAllBtnLabel = h('span');
+const refreshAllBtn = h(
+'button',
+{
+type: 'button',
+className: 'btn-ghost-sm settings-account-refresh-all',
+hidden: true,
+onClick:()=> void forceRefreshAllQuotas(),
+},
+[createSvgIcon('refresh',{size: 12}),refreshAllBtnLabel]
+);
+const copySummaryBtn = h(
+'button',
+{
+type: 'button',
+className: 'icon-btn settings-account-copy-summary',
+hidden: true,
+onClick:()=> void copyMultiAccountSummary(),
+},
+[createSvgIcon('copy',{size: 13})]
+);
 
 const unlockHintLabel = h('span',{className: 'settings-bridge-title'});
 const forgotToggleBtn = h('button',{
@@ -50408,13 +51183,13 @@ pwdHint,
 ]
 );
 
-const credential = h('input',{
-type: 'password',
-className: 'settings-text-input account-import-input',
+const credential = h('textarea',{
+rows: 2,
+className: 'settings-text-input account-import-input account-import-textarea',
 required: true,
 autocomplete: 'off',
 spellcheck: 'false',
-maxlength: 16384,
+maxlength: 131072,
 });
 const save = h('button',{
 type: 'submit',
@@ -50464,6 +51239,8 @@ lockNowBtn,
 ]),
 h('div',{className: 'account-toolbar-right'},[
 feedback,
+refreshAllBtn,
+copySummaryBtn,
 refreshIntervalSelect.el,
 reload,
 ]),
@@ -50474,7 +51251,64 @@ form,
 loginStrip,
 pending,
 ]);
+
+const summaryTextEl = h('span',{className: 'account-summary-text'});
+const recommendTextEl = h('span',{className: 'account-recommend-text'});
+const recommendBtn = h('button',{
+type: 'button',
+className: 'btn-ghost-sm account-recommend-btn',
+hidden: true,
+});
+const summaryBanner = h('div',{className: 'panel account-summary-banner',hidden: true},[
+summaryTextEl,
+h('div',{className: 'account-summary-recommend'},[recommendTextEl,recommendBtn]),
+]);
+
+const searchInput = h('input',{
+type: 'search',
+className: 'settings-text-input account-filter-search',
+autocomplete: 'off',
+spellcheck: 'false',
+onInput:()=>{
+searchQuery = searchInput.value;
+render();
+},
+});
+const groupFilterSelect = CustomSelect({
+className: 'account-filter-select',
+modelValue: groupFilter,
+options:[],
+onUpdateModelValue:(nextVal)=>{
+groupFilter = String(nextVal || 'all');
+render();
+},
+});
+const sortSelect = CustomSelect({
+className: 'account-filter-select',
+modelValue: accountListSort,
+options: getAccountSortOptions(),
+onUpdateModelValue: async(nextVal)=>{
+const nextSort = normalizeAccountListSort(nextVal);
+accountListSort = nextSort;
+sortSelect.setValue(nextSort);
+render();
+try{
+await saveSettingsPatch({accountListSort: nextSort});
+} catch{
+
+}
+},
+});
+const filterBar = h('div',{className: 'account-filter-bar',hidden: true},[
+searchInput,
+groupFilterSelect.el,
+sortSelect.el,
+]);
 const backupCardsHost = h('div',{className: 'account-cards-stack'});
+const filterEmptyPanel = h('section',{className: 'panel account-empty-panel',hidden: true},[
+h('div',{className: 'settings-action-desc account-empty-text'}),
+]);
+const filterEmptyTextEl = filterEmptyPanel.firstChild;
 const emptyPanel = h('section',{className: 'panel account-empty-panel',hidden: true},[
 h('div',{className: 'settings-action-desc account-empty-text'}),
 ]);
@@ -50531,18 +51365,28 @@ riskAcceptBtn,
 );
 const managedControlsBody = h('div',{className: 'ctx-controls-body is-locked'},[
 toolbarPanel,
+summaryBanner,
+filterBar,
 backupCardsHost,
+filterEmptyPanel,
 ]);
 const riskStage = h('div',{className: 'ctx-risk-stage'},[managedControlsBody,riskMask]);
 function resolveActiveEmail(){
 return account?.status === 'signedIn' ?(account.email || '').trim().toLowerCase(): '';
 }
 function createAccountCardDom(entry){
+let currentEmail = entry.email;
 const emailEl = h('span',{
 className: 'settings-account-identity account-card-email',
 text: entry.email,
 title: entry.email,
 });
+const subEmailEl = h('span',{
+className: 'account-card-subemail',
+hidden: true,
+});
+const groupPill = h('span',{className: 'status-tag account-group-pill',hidden: true});
+const pinPill = h('span',{className: 'status-tag account-pin-pill',hidden: true});
 const tierPill = h('span',{className: 'status-tag state-synced',hidden: true});
 const statePill = h('span',{className: 'status-tag',hidden: true});
 const captureBtn = h('button',{
@@ -50559,15 +51403,46 @@ type: 'button',
 className: 'btn-ghost-sm',
 hidden: true,
 onClick:()=>{
-armOrRunConfirm('switch',entry.email,()=>{
+armOrRunConfirm('switch',currentEmail,()=>{
 const curActive = resolveActiveEmail();
 void request('switch',{
-email: entry.email,
+email: currentEmail,
 ...(curActive ?{activeEmail: curActive} :{}),
 });
 });
 },
 });
+const pinBtn = h(
+'button',
+{
+type: 'button',
+className: 'icon-btn settings-account-pin',
+hidden: true,
+onClick:()=>{
+const cur = Boolean(accountMeta?.[currentEmail]?.pinned);
+void updateAccountMeta(currentEmail,{pinned: !cur});
+},
+},
+[createSvgIcon('dot',{size: 12})]
+);
+const editMetaBtn = h(
+'button',
+{
+type: 'button',
+className: 'icon-btn settings-account-edit-meta',
+hidden: true,
+onClick:()=>{
+editingMetaEmail = editingMetaEmail === currentEmail ? '' : currentEmail;
+if(editingMetaEmail === currentEmail){
+const meta = accountMeta?.[currentEmail]||{};
+aliasInput.value = meta.alias || '';
+groupInput.value = meta.group || '';
+}
+render();
+},
+},
+[createSvgIcon('sliders',{size: 12})]
+);
 const loadQuotaBtn = h(
 'button',
 {
@@ -50576,7 +51451,7 @@ className: 'icon-btn settings-account-load-quota',
 hidden: true,
 onClick:()=>{
 clearConfirmTarget(false);
-void request('quota',{email: entry.email,manual: true});
+void request('quota',{email: currentEmail,manual: true});
 },
 },
 [createSvgIcon('refresh',{size: 12})]
@@ -50588,8 +51463,8 @@ type: 'button',
 className: 'icon-btn slot-remove-btn settings-account-remove',
 hidden: true,
 onClick:()=>{
-armOrRunConfirm('remove',entry.email,()=>{
-void request('remove',{email: entry.email});
+armOrRunConfirm('remove',currentEmail,()=>{
+void request('remove',{email: currentEmail});
 });
 },
 },
@@ -50600,14 +51475,56 @@ type: 'button',
 className: 'btn-ghost-sm btn-danger-confirm settings-account-remove-confirm',
 hidden: true,
 onClick:()=>{
-armOrRunConfirm('remove',entry.email,()=>{
-void request('remove',{email: entry.email});
+armOrRunConfirm('remove',currentEmail,()=>{
+void request('remove',{email: currentEmail});
 });
 },
 });
+const aliasInput = h('input',{
+type: 'text',
+className: 'settings-text-input account-meta-input',
+maxlength: 32,
+autocomplete: 'off',
+});
+const groupInput = h('input',{
+type: 'text',
+className: 'settings-text-input account-meta-input',
+maxlength: 24,
+autocomplete: 'off',
+});
+const saveMetaBtn = h('button',{
+type: 'submit',
+className: 'btn-primary btn-sm',
+});
+const cancelMetaBtn = h('button',{
+type: 'button',
+className: 'btn-ghost-sm',
+onClick:()=>{
+editingMetaEmail = '';
+render();
+},
+});
+const metaEditorForm = h(
+'form',
+{
+className: 'account-meta-editor',
+hidden: true,
+onSubmit: async(ev)=>{
+ev.preventDefault();
+const alias = aliasInput.value.trim();
+const group = groupInput.value.trim();
+editingMetaEmail = '';
+setTransientStatus('metaSavedToast',2200);
+await updateAccountMeta(currentEmail,{alias,group});
+},
+},
+[aliasInput,groupInput,saveMetaBtn,cancelMetaBtn]
+);
 const actionsWrap = h('div',{className: 'account-card-actions'},[
 captureBtn,
 selectBtn,
+pinBtn,
+editMetaBtn,
 loadQuotaBtn,
 removeBtn,
 removeConfirmBtn,
@@ -50616,25 +51533,46 @@ const poolsWrap = h('div',{className: 'account-pools-stack'});
 const noteEl = h('div',{className: 'settings-action-desc account-card-note',hidden: true});
 const cardEl = h('section',{className: 'panel account-card'},[
 h('div',{className: 'panel-header account-card-head'},[
-h('div',{className: 'account-card-meta'},[emailEl,tierPill,statePill]),
+h('div',{className: 'account-card-meta'},[
+emailEl,
+subEmailEl,
+pinPill,
+groupPill,
+tierPill,
+statePill,
+]),
 actionsWrap,
 ]),
+metaEditorForm,
 poolsWrap,
 noteEl,
 ]);
 return{
 el: cardEl,
 refs:{
+setEmail:(next)=>{
+currentEmail = next;
+},
 cardEl,
 emailEl,
+subEmailEl,
+pinPill,
+groupPill,
 tierPill,
 statePill,
 actionsWrap,
 captureBtn,
 selectBtn,
+pinBtn,
+editMetaBtn,
 loadQuotaBtn,
 removeBtn,
 removeConfirmBtn,
+metaEditorForm,
+aliasInput,
+groupInput,
+saveMetaBtn,
+cancelMetaBtn,
 poolsWrap,
 noteEl,
 },
@@ -50642,8 +51580,14 @@ noteEl,
 }
 function updateAccountCardDom(row,entry,ctx){
 const addr = entry.email;
+row.setEmail?.(addr);
 const active = entry.isActive;
 const isSaved = entry.isSaved;
+const meta = accountMeta?.[addr]||{};
+const alias = String(meta.alias || '').trim();
+const group = String(meta.group || '').trim();
+const pinned = Boolean(meta.pinned);
+const isEditingMeta = editingMetaEmail === addr;
 const written = addr === selectedEmail && !active && switchState?.state === 'written';
 const cached = active ? null : savedQuotas.get(addr);
 const tierText = active
@@ -50659,9 +51603,18 @@ const isSpinning = !active && quotaVisibleLoading.has(addr);
 const canSwitch = !active && isSaved && ctx.riskAccepted;
 const armedSwitch = confirmTarget?.type === 'switch' && confirmTarget.key === addr;
 const armedRemove = confirmTarget?.type === 'remove' && confirmTarget.key === addr;
-patchClasses(row.cardEl,{'is-active-account': active});
-patchText(row.emailEl,addr);
+patchClasses(row.cardEl,{
+'is-active-account': active,
+'is-pinned-account': pinned,
+});
+patchText(row.emailEl,alias || addr);
 patchAttr(row.emailEl,'title',addr);
+patchText(row.subEmailEl,alias ? addr : '');
+patchAttr(row.subEmailEl,'hidden',!alias);
+patchText(row.pinPill,pinned ? t(key('pinnedTag')): '');
+patchAttr(row.pinPill,'hidden',!pinned);
+patchText(row.groupPill,group);
+patchAttr(row.groupPill,'hidden',!group);
 patchText(row.tierPill,tierText);
 patchAttr(row.tierPill,'hidden',!tierText);
 patchText(row.statePill,active ? t(key('active')): written ? t(key('written')): '');
@@ -50670,8 +51623,24 @@ patchAttr(row.statePill,'hidden',!active && !written);
 const showCapture = active && !isSaved && ctx.riskAccepted && supported !== false;
 const showRemove = isSaved && ctx.riskAccepted;
 const showQuotaRefresh = !active && isSaved && ctx.riskAccepted;
-const hasAnyAction = showCapture || canSwitch || showQuotaRefresh || showRemove;
+const showMetaControls = ctx.riskAccepted &&(isSaved || active);
+const hasAnyAction = showCapture || canSwitch || showQuotaRefresh || showRemove || showMetaControls;
 patchAttr(row.actionsWrap,'hidden',!hasAnyAction);
+patchAttr(row.pinBtn,'title',t(key(pinned ? 'unpin' : 'pin')));
+patchAttr(row.pinBtn,'aria-label',t(key(pinned ? 'unpin' : 'pin')));
+patchClasses(row.pinBtn,{'is-active': pinned});
+patchAttr(row.pinBtn,'hidden',active || !showMetaControls);
+patchAttr(row.editMetaBtn,'title',t(key('editMeta')));
+patchAttr(row.editMetaBtn,'aria-label',t(key('editMeta')));
+patchClasses(row.editMetaBtn,{'is-active': isEditingMeta});
+patchAttr(row.editMetaBtn,'hidden',!showMetaControls);
+patchAttr(row.metaEditorForm,'hidden',!isEditingMeta);
+if(isEditingMeta){
+patchAttr(row.aliasInput,'placeholder',t(key('aliasPlaceholder')));
+patchAttr(row.groupInput,'placeholder',t(key('groupPlaceholder')));
+patchText(row.saveMetaBtn,t(key('saveMeta')));
+patchText(row.cancelMetaBtn,t(key('cancelMeta')));
+}
 patchText(row.captureBtn,t(key('capture')));
 patchAttr(row.captureBtn,'hidden',!showCapture);
 patchAttr(row.captureBtn,'disabled',!ctx.canWrite);
@@ -50756,6 +51725,8 @@ entry.isSaved,
 riskAccepted,
 canWrite,
 confirmTarget?.key === entry.email ? confirmTarget.type : '',
+accountMeta?.[entry.email],
+editingMetaEmail === entry.email,
 quotas,
 activeTierBadge,
 ]),
@@ -50864,16 +51835,31 @@ options: getAccountRefreshOptions(),
 patchAttr(refreshIntervalSelect.refs.triggerBtn,'aria-label',t(key('refreshFreqAria')));
 patchAttr(refreshIntervalSelect.refs.triggerBtn,'title',t(key('refreshFreqAria')));
 patchAttr(refreshIntervalSelect.el,'hidden',supported === false);
+const hasBackupTargets = accounts.some((addr)=> addr && addr !== activeEmail);
+const hasAnyManagedAccounts = Boolean(activeEmail)|| accounts.length > 0;
+const isRefreshingAll = Boolean(refreshAllProgress);
+patchText(
+refreshAllBtnLabel,
+isRefreshingAll
+? t(key('refreshingAll'),refreshAllProgress)
+: t(key('refreshAll'))
+);
+patchAttr(refreshAllBtn,'hidden',!riskAccepted || !hasBackupTargets || vaultLocked || supported === false);
+patchAttr(refreshAllBtn,'disabled',!canWrite || isRefreshingAll);
+patchClasses(refreshAllBtn,{'is-spinning': isRefreshingAll});
+patchAttr(copySummaryBtn,'title',t(key('copySummary')));
+patchAttr(copySummaryBtn,'aria-label',t(key('copySummary')));
+patchAttr(copySummaryBtn,'hidden',!riskAccepted || !hasAnyManagedAccounts);
 patchAttr(reload,'title',t(key('reload')));
 patchAttr(reload,'aria-label',t(key('reload')));
 patchAttr(reload,'disabled',Boolean(operation));
 patchClasses(reload,{'is-spinning': operation === 'list'});
 patchAttr(form,'hidden',!riskAccepted || !importOpen || vaultLocked || supported === false);
-patchAttr(credential,'placeholder',t(key('credentialPlaceholder')));
+patchAttr(credential,'placeholder',t(key('batchPlaceholder')));
 patchAttr(credential,'disabled',!canWrite);
 patchText(save,t(key('save')));
 patchAttr(save,'disabled',!canWrite);
-patchText(importHint,t(key('importHint')));
+patchText(importHint,t(key('batchHint')));
 const loginStatusKeys ={
 waiting: 'loginWaiting',
 exchanging: 'loginFinishing',
@@ -50918,15 +51904,17 @@ failedSwitch ||
 : operation === 'save' || operation === 'capture'
 ? 'verifying'
 : '');
-const isFeedbackError = Boolean(errors.has(message));
-const isFeedbackOk = okToastKeys.has(message);
-patchText(feedback,message ? t(key(message)): '');
-patchAttr(feedback,'title',message ? t(key(message)): null);
+const hasCustomToast = Boolean(!message && customToast?.text);
+const feedbackText = message ? t(key(message)): hasCustomToast ? customToast.text : '';
+const isFeedbackError = Boolean(errors.has(message)||(hasCustomToast && customToast.tone === 'error'));
+const isFeedbackOk = okToastKeys.has(message)|| Boolean(hasCustomToast && customToast.tone !== 'error');
+patchText(feedback,feedbackText);
+patchAttr(feedback,'title',feedbackText || null);
 patchClasses(feedback,{
 'is-error': isFeedbackError,
 'is-ok': isFeedbackOk,
 });
-patchAttr(feedback,'hidden',!message);
+patchAttr(feedback,'hidden',!feedbackText);
 const waiting =
 Boolean(selectedEmail)&&
 activeEmail !== selectedEmail &&
@@ -50934,11 +51922,91 @@ switchState?.state === 'written' &&
 status !== 'restarting';
 patchText(pendingDesc,waiting ? t(key('pending'),{email: selectedEmail}): '');
 patchAttr(pending,'hidden',!waiting);
-const backupEntries = riskAccepted
+const rawBackupEntries = riskAccepted
 ? accounts
 .filter((addr)=> addr && addr !== activeEmail)
 .map((addr)=>({email: addr,isActive: false,isSaved: true}))
 :[];
+const groups = collectAccountGroups(accounts,accountMeta);
+const groupOptions =[
+{value: 'all',label: t(key('groupAll'))},
+...groups.map((g)=>({value: g,label: g})),
+...(groups.length > 0 ?[{value: '__ungrouped__',label: t(key('groupUngrouped'))}]:[]),
+];
+if(
+groupFilter !== 'all' &&
+groupFilter !== '__ungrouped__' &&
+!groups.includes(groupFilter)
+){
+groupFilter = 'all';
+}
+const showMultiTools = riskAccepted && rawBackupEntries.length > 0;
+patchAttr(filterBar,'hidden',!showMultiTools);
+if(showMultiTools){
+patchAttr(searchInput,'placeholder',t(key('searchPlaceholder')));
+groupFilterSelect.setProps({
+modelValue: groupFilter,
+options: groupOptions,
+});
+sortSelect.setProps({
+modelValue: accountListSort,
+options: getAccountSortOptions(),
+});
+}
+const stats = computeMultiAccountStats({
+activeEmail,
+activeQuotas: quotas,
+backupEmails: accounts,
+savedQuotas,
+});
+const bestSwitch = findBestSwitchRecommendation(rawBackupEntries,savedQuotas,accountMeta);
+const showSummaryBanner = riskAccepted && stats.totalAccounts >= 2;
+patchAttr(summaryBanner,'hidden',!showSummaryBanner);
+if(showSummaryBanner){
+patchText(
+summaryTextEl,
+t(key('summaryText'),{
+total: stats.totalAccounts,
+available: stats.availableCount,
+best: stats.best5h !== null ? `${fmtPct(stats.best5h)}%` : '-',
+})
+);
+if(bestSwitch){
+const displayBestName = bestSwitch.alias || bestSwitch.email;
+patchText(
+recommendTextEl,
+t(key('recommendSwitch'),{
+name: displayBestName,
+percent: fmtPct(bestSwitch.primary5h ?? bestSwitch.score),
+})
+);
+patchAttr(recommendTextEl,'hidden',false);
+patchText(recommendBtn,t(key('recommendBtn')));
+patchAttr(recommendBtn,'hidden',false);
+patchAttr(recommendBtn,'disabled',!canWrite);
+recommendBtn.onclick =()=>{
+armOrRunConfirm('switch',bestSwitch.email,()=>{
+const curActive = resolveActiveEmail();
+void request('switch',{
+email: bestSwitch.email,
+...(curActive ?{activeEmail: curActive} :{}),
+});
+});
+};
+} else{
+patchText(recommendTextEl,'');
+patchAttr(recommendTextEl,'hidden',true);
+patchAttr(recommendBtn,'hidden',true);
+recommendBtn.onclick = null;
+}
+}
+const backupEntries = filterAndSortBackupAccounts(rawBackupEntries,{
+accountMeta,
+searchQuery,
+groupFilter,
+sortBy: accountListSort,
+savedQuotas,
+});
 patchAttr(backupCardsHost,'hidden',backupEntries.length === 0);
 patchKeyedList(backupCardsHost,backupEntries,{
 keyFn:(entry)=> entry.email,
@@ -50949,6 +52017,8 @@ selectedEmail,
 switchState?.state || '',
 canWrite,
 confirmTarget?.key === entry.email ? confirmTarget.type : '',
+accountMeta?.[entry.email],
+editingMetaEmail === entry.email,
 savedQuotas.get(entry.email),
 quotaVisibleLoading.has(entry.email),
 quotaErrors.get(entry.email),
@@ -50956,6 +52026,9 @@ quotaErrors.get(entry.email),
 createRow: createAccountCardDom,
 updateRow:(row,entry)=> updateAccountCardDom(row,entry,cardCtx),
 });
+const showFilterEmpty = showMultiTools && rawBackupEntries.length > 0 && backupEntries.length === 0;
+patchText(filterEmptyTextEl,t(key('filterEmpty')));
+patchAttr(filterEmptyPanel,'hidden',!showFilterEmpty);
 const showEmpty = !activeEmail &&(!riskAccepted || backupEntries.length === 0);
 patchText(
 emptyTextEl,
@@ -51354,18 +52427,75 @@ return;
 }
 void request('changePassword',{currentPassword: curPwd,newPassword: nextPwd});
 }
-function importCredential(event){
+async function importCredential(event){
 event.preventDefault();
 if(operation)return;
-const input = credential.value;
+const rawInput = credential.value;
+const items = parseBatchCredentialInputs(rawInput);
 credential.value = '';
-void request('save',{credential: input});
+if(items.length <= 1){
+void request('save',{credential: items[0]?? rawInput});
+return;
+}
+operation = 'save';
+clearCustomToast();
+setTransientStatus('',0);
+render();
+let okCount = 0;
+let failCount = 0;
+let lastRes = null;
+try{
+for(const item of items){
+if(disposed)break;
+try{
+const res = await dispatchAccountPost('save',{credential: item});
+if(res && !res.error){
+okCount += 1;
+lastRes = res;
+} else{
+failCount += 1;
+}
+} catch{
+failCount += 1;
+}
+}
+if(lastRes){
+await request('list');
+}
+if(!disposed){
+if(okCount > 0){
+importOpen = false;
+if(failCount > 0){
+setCustomToast(
+t(key('batchResultToast'),{ok: okCount,fail: failCount}),
+'ok',
+3600
+);
+} else{
+setTransientStatus('saved',2600);
+}
+} else{
+setCustomToast(t(key('batchAllFailed')),'error',3600);
+}
+}
+} finally{
+operation = '';
+if(!disposed)render();
+}
 }
 function renderAccount(value,quotaData,settingsData){
 const nextRefreshMins =
 settingsData?.accountQuotaRefreshMinutes !== undefined
 ? normalizeAccountQuotaRefreshMinutes(settingsData.accountQuotaRefreshMinutes)
 : refreshMinutes;
+const nextSort =
+settingsData?.accountListSort !== undefined
+? normalizeAccountListSort(settingsData.accountListSort)
+: accountListSort;
+const nextMeta =
+settingsData?.accountMeta !== undefined
+? normalizeAccountMeta(settingsData.accountMeta)
+: accountMeta;
 const nextRiskAccepted =
 acceptingRisk || settingsData?.accountSwitchRiskAccepted === undefined
 ? draftRiskAccepted
@@ -51374,6 +52504,8 @@ if(
 account === value &&
 quotas === quotaData &&
 refreshMinutes === nextRefreshMins &&
+accountListSort === nextSort &&
+JSON.stringify(accountMeta)=== JSON.stringify(nextMeta)&&
 draftRiskAccepted === nextRiskAccepted
 ){
 return;
@@ -51382,6 +52514,8 @@ const becameRiskUnlocked = !draftRiskAccepted && nextRiskAccepted;
 account = value;
 quotas = quotaData;
 refreshMinutes = nextRefreshMins;
+accountListSort = nextSort;
+accountMeta = nextMeta;
 draftRiskAccepted = nextRiskAccepted;
 render();
 if(becameRiskUnlocked && riskLockedFromServer && !operation){
@@ -51414,8 +52548,11 @@ clearTimeout(loginTimer);
 clearLoginDismissTimer();
 clearInterval(quotaScheduleTimer);
 if(statusClearTimer)clearTimeout(statusClearTimer);
+if(customToastTimer)clearTimeout(customToastTimer);
 if(confirmClearTimer)clearTimeout(confirmClearTimer);
 refreshIntervalSelect.destroy();
+groupFilterSelect.destroy();
+sortSelect.destroy();
 pwdModeSegment.destroy();
 quotaTrendCard.destroy();
 loginGeneration += 1;

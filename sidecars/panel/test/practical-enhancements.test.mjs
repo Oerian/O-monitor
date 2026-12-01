@@ -2992,7 +2992,7 @@ test('P2 regressions: bundler regex-after-paren lexer, shared URI/prompt/atomic 
     accountQuotaRefreshMinutes: 180,
   });
   const parsedExport = JSON.parse(exported);
-  assert.equal(Object.keys(parsedExport.settings).length, 48);
+  assert.equal(Object.keys(parsedExport.settings).length, 49);
   assert.equal(parsedExport.settings.detectExternalQuotaUsage, false);
   assert.equal('enableSafetyMonitor' in parsedExport.settings, false);
   assert.equal(parsedExport.settings.displayCurrency, 'MYR');

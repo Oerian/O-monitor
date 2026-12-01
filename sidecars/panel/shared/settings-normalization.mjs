@@ -1426,3 +1426,51 @@ export function isAccountSwitchFeatureActive(settings) {
     isRiskyFeaturesGateOpen(settings) && settings.accountSwitchRiskAccepted === true
   );
 }
+
+export const ACCOUNT_LIST_SORT_MODES = Object.freeze([
+  'default',
+  'quota_desc',
+  'quota_asc',
+  'name',
+]);
+export const DEFAULT_ACCOUNT_LIST_SORT = 'default';
+
+/**
+ * 归一化多账号列表排序方式（默认 `'default'`，即置顶优先）。
+ *
+ * @param {unknown} raw
+ * @returns {'default'|'quota_desc'|'quota_asc'|'name'}
+ */
+export function normalizeAccountListSort(raw) {
+  const val = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+  return ACCOUNT_LIST_SORT_MODES.includes(val) ? /** @type {any} */ (val) : DEFAULT_ACCOUNT_LIST_SORT;
+}
+
+/**
+ * 归一化多账号扩展元数据（别名、分组标签、置顶状态），按规范化邮箱索引。
+ *
+ * @param {unknown} raw
+ * @returns {Record<string, { alias?: string, group?: string, pinned?: boolean }>}
+ */
+export function normalizeAccountMeta(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  let count = 0;
+  for (const [rawEmail, entry] of Object.entries(raw)) {
+    if (count >= 64) break;
+    const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
+    if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) continue;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const alias = typeof entry.alias === 'string' ? entry.alias.trim().slice(0, 32) : '';
+    const group = typeof entry.group === 'string' ? entry.group.trim().slice(0, 24) : '';
+    const pinned = entry.pinned === true;
+    if (!alias && !group && !pinned) continue;
+    const cleanEntry = {};
+    if (alias) cleanEntry.alias = alias;
+    if (group) cleanEntry.group = group;
+    if (pinned) cleanEntry.pinned = true;
+    out[email] = cleanEntry;
+    count += 1;
+  }
+  return out;
+}

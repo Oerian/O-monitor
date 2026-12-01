@@ -6,6 +6,7 @@
 import { normalizeDisplayCurrency } from '../../shared/currency-catalog.mjs';
 import {
   deriveMetricCardStyleFromLayout,
+  normalizeAccountListSort,
   normalizeAccountQuotaRefreshMinutes,
   normalizeAutoConfigureLaunch,
   normalizeCliStatusLineSlots,
@@ -375,6 +376,7 @@ const PORTABLE_SETTING_DESCRIPTORS = Object.freeze([
   arrayField('stepTableColumns', normalizeStepTableColumns),
   normField('experimentalQuotaReservation', normalizeExperimentalQuotaReservation),
   normField('accountQuotaRefreshMinutes', normalizeAccountQuotaRefreshMinutes),
+  normField('accountListSort', normalizeAccountListSort),
 ]);
 
 /**

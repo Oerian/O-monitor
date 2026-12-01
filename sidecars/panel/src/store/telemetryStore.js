@@ -68,6 +68,8 @@ import {
   deriveMetricCardStyleFromLayout,
   isRiskyFeaturesGateOpen,
   isTopbarMultiSessionVisible,
+  normalizeAccountListSort,
+  normalizeAccountMeta,
   normalizeAccountQuotaRefreshMinutes,
   normalizeAutoConfigureLaunch,
   normalizeCliStatusLineSlots,
@@ -612,6 +614,8 @@ export const normalizeClientContextAgentMode = normalizeContextAgentMode;
 export const normalizeClientQuotaDisplayMode = normalizeQuotaDisplayMode;
 export const normalizeClientExperimentalQuotaReservation = normalizeExperimentalQuotaReservation;
 export const normalizeClientAccountQuotaRefreshMinutes = normalizeAccountQuotaRefreshMinutes;
+export const normalizeClientAccountListSort = normalizeAccountListSort;
+export const normalizeClientAccountMeta = normalizeAccountMeta;
 export const normalizeClientCliStatusLineSlots = normalizeCliStatusLineSlots;
 
 /**
@@ -825,6 +829,18 @@ export function isEquivalentTelemetry(prev, next) {
   if (
     normalizeClientAccountQuotaRefreshMinutes(pSet?.accountQuotaRefreshMinutes) !==
     normalizeClientAccountQuotaRefreshMinutes(nSet?.accountQuotaRefreshMinutes)
+  ) {
+    return false;
+  }
+  if (
+    normalizeClientAccountListSort(pSet?.accountListSort) !==
+    normalizeClientAccountListSort(nSet?.accountListSort)
+  ) {
+    return false;
+  }
+  if (
+    JSON.stringify(normalizeClientAccountMeta(pSet?.accountMeta)) !==
+    JSON.stringify(normalizeClientAccountMeta(nSet?.accountMeta))
   ) {
     return false;
   }
@@ -2309,6 +2325,12 @@ export async function saveSettingsPatch(patch) {
     safePatch.accountQuotaRefreshMinutes = normalizeClientAccountQuotaRefreshMinutes(
       safePatch.accountQuotaRefreshMinutes
     );
+  }
+  if (Object.prototype.hasOwnProperty.call(safePatch, 'accountListSort')) {
+    safePatch.accountListSort = normalizeClientAccountListSort(safePatch.accountListSort);
+  }
+  if (Object.prototype.hasOwnProperty.call(safePatch, 'accountMeta')) {
+    safePatch.accountMeta = normalizeClientAccountMeta(safePatch.accountMeta);
   }
   if (Object.prototype.hasOwnProperty.call(safePatch, 'developerModeEnabled')) {
     safePatch.developerModeEnabled = normalizeDeveloperModeEnabled(safePatch.developerModeEnabled);

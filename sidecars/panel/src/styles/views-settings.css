@@ -1176,6 +1176,109 @@
   min-width: 0;
 }
 
+.account-import-textarea {
+  min-height: 54px;
+  resize: vertical;
+  font-family: var(--font-mono, monospace);
+  line-height: 1.4;
+}
+
+.settings-account-refresh-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.settings-account-refresh-all.is-spinning svg {
+  animation: spin 1s linear infinite;
+}
+
+.account-summary-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  font-size: var(--fs-xs);
+}
+
+.account-summary-text {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.account-summary-recommend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.account-recommend-text {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.account-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-filter-search {
+  flex: 1 1 160px;
+  min-width: 140px;
+  height: calc(28px * var(--ui-font-scale, 1));
+}
+
+.account-filter-select {
+  flex: 0 0 auto;
+}
+
+.account-card.is-pinned-account {
+  border-color: color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle));
+}
+
+.account-card-subemail {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-pin-pill {
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+.account-group-pill {
+  color: var(--text-muted);
+}
+
+.settings-account-pin.is-active,
+.settings-account-edit-meta.is-active {
+  color: var(--accent-primary);
+}
+
+.account-meta-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 8px;
+}
+
+.account-meta-input {
+  flex: 1 1 120px;
+  min-width: 110px;
+  height: calc(26px * var(--ui-font-scale, 1));
+  font-size: var(--fs-xs);
+}
+
 /* Quota Trend Card minor layout helpers */
 .account-trend-toprow {
   gap: var(--space-2);

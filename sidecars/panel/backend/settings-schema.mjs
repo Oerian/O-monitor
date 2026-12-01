@@ -11,9 +11,11 @@ import {
   normalizeDisplayCurrency,
 } from '../shared/currency-catalog.mjs';
 import {
+  ACCOUNT_LIST_SORT_MODES,
   ACCOUNT_QUOTA_REFRESH_MINUTES,
   CLI_STATUSLINE_PRESETS,
   CONTEXT_AGENT_MODES,
+  DEFAULT_ACCOUNT_LIST_SORT,
   DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES,
   DEFAULT_CLI_STATUSLINE_SLOTS,
   DEFAULT_CONTEXT_AGENT_MODE,
@@ -70,6 +72,8 @@ import {
   isContextWindowFeatureActive,
   isRiskyFeaturesGateOpen,
   isTopbarMultiSessionVisible,
+  normalizeAccountListSort,
+  normalizeAccountMeta,
   normalizeAccountQuotaRefreshMinutes,
   normalizeAutoConfigureLaunch,
   normalizeCliStatusLineSlots,
@@ -182,6 +186,8 @@ export {
   isContextWindowFeatureActive,
   isRiskyFeaturesGateOpen,
   isTopbarMultiSessionVisible,
+  normalizeAccountListSort,
+  normalizeAccountMeta,
   normalizeAccountQuotaRefreshMinutes,
   normalizeAutoConfigureLaunch,
   normalizeCliStatusLineSlots,
@@ -302,6 +308,8 @@ export const DEFAULT_SETTINGS_SCHEMA = Object.freeze({
   stepTableColumns: DEFAULT_STEP_TABLE_COLUMNS,
   experimentalQuotaReservation: true,
   accountQuotaRefreshMinutes: DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES,
+  accountListSort: DEFAULT_ACCOUNT_LIST_SORT,
+  accountMeta: Object.freeze({}),
   developerModeEnabled: false,
   riskyFeaturesEnabled: false,
   accountSwitchRiskAccepted: false,
@@ -325,6 +333,7 @@ export function createDefaultSettingsObject() {
     overviewMetricSizes: {},
     overviewMetrics: [...DEFAULT_OVERVIEW_METRICS],
     stepTableColumns: [...DEFAULT_STEP_TABLE_COLUMNS],
+    accountMeta: {},
     modelContextWindows: {},
   };
 }
@@ -463,6 +472,8 @@ export function normalizeFullSettings(rawInput) {
     accountQuotaRefreshMinutes: normalizeAccountQuotaRefreshMinutes(
       safeRaw.accountQuotaRefreshMinutes
     ),
+    accountListSort: normalizeAccountListSort(safeRaw.accountListSort),
+    accountMeta: normalizeAccountMeta(safeRaw.accountMeta),
     developerModeEnabled,
     riskyFeaturesEnabled,
     accountSwitchRiskAccepted: riskyFeaturesEnabled && safeRaw.accountSwitchRiskAccepted === true,

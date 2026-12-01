@@ -22,9 +22,20 @@ import { SegmentedControl } from '../../components/ui/SegmentedControl.js';
 import { AccountQuotaTrendCard } from '../../components/widgets/AccountQuotaTrendCard.js';
 import { formatAccountTierBadge } from '../../components/widgets/QuotaPoolsWidget.js';
 import {
+  DEFAULT_ACCOUNT_LIST_SORT,
   DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES,
+  normalizeAccountListSort,
+  normalizeAccountMeta,
   normalizeAccountQuotaRefreshMinutes,
 } from '../../../shared/settings-normalization.mjs';
+import {
+  buildAccountsQuotaMarkdown,
+  collectAccountGroups,
+  computeMultiAccountStats,
+  filterAndSortBackupAccounts,
+  findBestSwitchRecommendation,
+  parseBatchCredentialInputs,
+} from './accountManagementHelpers.js';
 import { saveSettingsPatch, telemetryStore } from '../../store/telemetryStore.js';
 
 const key = (name) => `settings.account.${name}`;
@@ -65,6 +76,7 @@ const okToastKeys = new Set([
   'saved', 'removed', 'switched',
   'pwdEnabledToast', 'pwdChangedToast', 'pwdDisabledToast',
   'vaultUnlockedToast', 'vaultLockedToast', 'vaultResetToast',
+  'refreshedAllToast', 'copiedSummaryToast', 'metaSavedToast',
 ]);
 
 function getAccountRefreshOptions() {
@@ -84,6 +96,15 @@ function getPwdModeOptions() {
   return [
     { value: 'change', label: t(key('pwdTabChange')) },
     { value: 'disable', label: t(key('pwdTabDisable')) },
+  ];
+}
+
+function getAccountSortOptions() {
+  return [
+    { value: 'default', label: t(key('sortDefault')) },
+    { value: 'quota_desc', label: t(key('sortQuotaDesc')) },
+    { value: 'quota_asc', label: t(key('sortQuotaAsc')) },
+    { value: 'name', label: t(key('sortName')) },
   ];
 }
 
@@ -210,6 +231,16 @@ export const SettingsAccountTab = defineComponent({
     let refreshMinutes = normalizeAccountQuotaRefreshMinutes(
       initialSettings?.accountQuotaRefreshMinutes ?? DEFAULT_ACCOUNT_QUOTA_REFRESH_MINUTES
     );
+    let accountListSort = normalizeAccountListSort(
+      initialSettings?.accountListSort ?? DEFAULT_ACCOUNT_LIST_SORT
+    );
+    let accountMeta = normalizeAccountMeta(initialSettings?.accountMeta);
+    let searchQuery = '';
+    let groupFilter = 'all';
+    let editingMetaEmail = '';
+    let refreshAllProgress = null;
+    let customToast = null;
+    let customToastTimer = null;
     let draftRiskAccepted = Boolean(initialSettings?.accountSwitchRiskAccepted);
     let acceptingRisk = false;
     let riskLockedFromServer = warmAccountCache ? Boolean(warmAccountCache.riskLocked) : true;
@@ -292,6 +323,9 @@ export const SettingsAccountTab = defineComponent({
         clearTimeout(statusClearTimer);
         statusClearTimer = null;
       }
+      if (nextStatus) {
+        clearCustomToast();
+      }
       status = nextStatus;
       if (nextStatus && autoClearMs > 0) {
         statusClearTimer = setTimeout(() => {
@@ -301,6 +335,114 @@ export const SettingsAccountTab = defineComponent({
             render();
           }
         }, autoClearMs);
+      }
+    }
+
+    function clearCustomToast() {
+      if (customToastTimer) {
+        clearTimeout(customToastTimer);
+        customToastTimer = null;
+      }
+      customToast = null;
+    }
+
+    function setCustomToast(text, tone = 'ok', autoClearMs = 3200) {
+      clearCustomToast();
+      if (!text) return;
+      if (statusClearTimer) {
+        clearTimeout(statusClearTimer);
+        statusClearTimer = null;
+      }
+      status = '';
+      customToast = { text, tone };
+      if (autoClearMs > 0) {
+        customToastTimer = setTimeout(() => {
+          customToastTimer = null;
+          if (!disposed && customToast?.text === text) {
+            customToast = null;
+            render();
+          }
+        }, autoClearMs);
+      }
+    }
+
+    async function updateAccountMeta(email, patch) {
+      const addr = String(email || '').trim().toLowerCase();
+      if (!addr) return;
+      const prev = accountMeta?.[addr] || {};
+      const nextMap = normalizeAccountMeta({
+        ...accountMeta,
+        [addr]: { ...prev, ...patch },
+      });
+      accountMeta = nextMap;
+      render();
+      try {
+        await saveSettingsPatch({ accountMeta: nextMap });
+      } catch {
+        // Keep optimistic UI update if transient save fails
+      }
+    }
+
+    async function forceRefreshAllQuotas() {
+      if (operation || refreshAllProgress || !draftRiskAccepted || isVaultLocked()) return;
+      const activeEmail = resolveActiveEmail();
+      const targets = accounts.filter((addr) => addr && addr !== activeEmail);
+      if (targets.length === 0) return;
+      refreshAllProgress = { done: 0, total: targets.length };
+      render();
+      const BATCH_SIZE = 3;
+      try {
+        for (let i = 0; i < targets.length; i += BATCH_SIZE) {
+          if (disposed || operation === 'switch' || !draftRiskAccepted || isVaultLocked()) break;
+          const batch = targets.slice(i, i + BATCH_SIZE);
+          await Promise.all(
+            batch.map(async (addr) => {
+              await refreshQuota(addr, true);
+              if (refreshAllProgress) {
+                refreshAllProgress = {
+                  done: Math.min(refreshAllProgress.total, refreshAllProgress.done + 1),
+                  total: refreshAllProgress.total,
+                };
+                if (!disposed) render();
+              }
+            })
+          );
+        }
+        if (!disposed) {
+          setTransientStatus('refreshedAllToast', 2400);
+        }
+      } finally {
+        refreshAllProgress = null;
+        if (!disposed) render();
+      }
+    }
+
+    async function copyMultiAccountSummary() {
+      const activeEmail = resolveActiveEmail();
+      const activeTierBadge =
+        account?.status === 'signedIn' && (account?.tierName || account?.planName)
+          ? formatAccountTierBadge(account)
+          : '';
+      const markdown = buildAccountsQuotaMarkdown({
+        activeEmail,
+        activeQuotas: quotas,
+        activeTierBadge,
+        backupEmails: accounts,
+        savedQuotas,
+        accountMeta,
+        labels: {
+          active: t(key('active')),
+          backup: t(key('pinnedTag')),
+        },
+      });
+      try {
+        if (navigator?.clipboard?.writeText) {
+          await navigator.clipboard.writeText(markdown);
+          setTransientStatus('copiedSummaryToast', 2400);
+          render();
+        }
+      } catch {
+        // Ignore clipboard denial in restricted environments
       }
     }
 
@@ -454,6 +596,29 @@ export const SettingsAccountTab = defineComponent({
       [createSvgIcon('refresh', { size: 13 })]
     );
 
+    const refreshAllBtnLabel = h('span');
+    const refreshAllBtn = h(
+      'button',
+      {
+        type: 'button',
+        className: 'btn-ghost-sm settings-account-refresh-all',
+        hidden: true,
+        onClick: () => void forceRefreshAllQuotas(),
+      },
+      [createSvgIcon('refresh', { size: 12 }), refreshAllBtnLabel]
+    );
+
+    const copySummaryBtn = h(
+      'button',
+      {
+        type: 'button',
+        className: 'icon-btn settings-account-copy-summary',
+        hidden: true,
+        onClick: () => void copyMultiAccountSummary(),
+      },
+      [createSvgIcon('copy', { size: 13 })]
+    );
+
     // Locked Vault Notice (reusing `.settings-bridge-notice`)
     const unlockHintLabel = h('span', { className: 'settings-bridge-title' });
     const forgotToggleBtn = h('button', {
@@ -573,14 +738,14 @@ export const SettingsAccountTab = defineComponent({
       ]
     );
 
-    // Credential Import Drawer
-    const credential = h('input', {
-      type: 'password',
-      className: 'settings-text-input account-import-input',
+    // Credential Import Drawer (supports single OAuth JSON / token or multi-line / JSON-array batch)
+    const credential = h('textarea', {
+      rows: 2,
+      className: 'settings-text-input account-import-input account-import-textarea',
       required: true,
       autocomplete: 'off',
       spellcheck: 'false',
-      maxlength: 16384,
+      maxlength: 131072,
     });
     const save = h('button', {
       type: 'submit',
@@ -633,6 +798,8 @@ export const SettingsAccountTab = defineComponent({
         ]),
         h('div', { className: 'account-toolbar-right' }, [
           feedback,
+          refreshAllBtn,
+          copySummaryBtn,
           refreshIntervalSelect.el,
           reload,
         ]),
@@ -644,7 +811,66 @@ export const SettingsAccountTab = defineComponent({
       pending,
     ]);
 
+    // Multi-Account Summary & Smart Switch Recommendation Banner
+    const summaryTextEl = h('span', { className: 'account-summary-text' });
+    const recommendTextEl = h('span', { className: 'account-recommend-text' });
+    const recommendBtn = h('button', {
+      type: 'button',
+      className: 'btn-ghost-sm account-recommend-btn',
+      hidden: true,
+    });
+    const summaryBanner = h('div', { className: 'panel account-summary-banner', hidden: true }, [
+      summaryTextEl,
+      h('div', { className: 'account-summary-recommend' }, [recommendTextEl, recommendBtn]),
+    ]);
+
+    // Filter & Sort Toolbar
+    const searchInput = h('input', {
+      type: 'search',
+      className: 'settings-text-input account-filter-search',
+      autocomplete: 'off',
+      spellcheck: 'false',
+      onInput: () => {
+        searchQuery = searchInput.value;
+        render();
+      },
+    });
+    const groupFilterSelect = CustomSelect({
+      className: 'account-filter-select',
+      modelValue: groupFilter,
+      options: [],
+      onUpdateModelValue: (nextVal) => {
+        groupFilter = String(nextVal || 'all');
+        render();
+      },
+    });
+    const sortSelect = CustomSelect({
+      className: 'account-filter-select',
+      modelValue: accountListSort,
+      options: getAccountSortOptions(),
+      onUpdateModelValue: async (nextVal) => {
+        const nextSort = normalizeAccountListSort(nextVal);
+        accountListSort = nextSort;
+        sortSelect.setValue(nextSort);
+        render();
+        try {
+          await saveSettingsPatch({ accountListSort: nextSort });
+        } catch {
+          // Keep optimistic sort locally
+        }
+      },
+    });
+    const filterBar = h('div', { className: 'account-filter-bar', hidden: true }, [
+      searchInput,
+      groupFilterSelect.el,
+      sortSelect.el,
+    ]);
+
     const backupCardsHost = h('div', { className: 'account-cards-stack' });
+    const filterEmptyPanel = h('section', { className: 'panel account-empty-panel', hidden: true }, [
+      h('div', { className: 'settings-action-desc account-empty-text' }),
+    ]);
+    const filterEmptyTextEl = filterEmptyPanel.firstChild;
     const emptyPanel = h('section', { className: 'panel account-empty-panel', hidden: true }, [
       h('div', { className: 'settings-action-desc account-empty-text' }),
     ]);
@@ -702,7 +928,10 @@ export const SettingsAccountTab = defineComponent({
     );
     const managedControlsBody = h('div', { className: 'ctx-controls-body is-locked' }, [
       toolbarPanel,
+      summaryBanner,
+      filterBar,
       backupCardsHost,
+      filterEmptyPanel,
     ]);
     const riskStage = h('div', { className: 'ctx-risk-stage' }, [managedControlsBody, riskMask]);
 
@@ -711,11 +940,18 @@ export const SettingsAccountTab = defineComponent({
     }
 
     function createAccountCardDom(entry) {
+      let currentEmail = entry.email;
       const emailEl = h('span', {
         className: 'settings-account-identity account-card-email',
         text: entry.email,
         title: entry.email,
       });
+      const subEmailEl = h('span', {
+        className: 'account-card-subemail',
+        hidden: true,
+      });
+      const groupPill = h('span', { className: 'status-tag account-group-pill', hidden: true });
+      const pinPill = h('span', { className: 'status-tag account-pin-pill', hidden: true });
       const tierPill = h('span', { className: 'status-tag state-synced', hidden: true });
       const statePill = h('span', { className: 'status-tag', hidden: true });
 
@@ -733,15 +969,46 @@ export const SettingsAccountTab = defineComponent({
         className: 'btn-ghost-sm',
         hidden: true,
         onClick: () => {
-          armOrRunConfirm('switch', entry.email, () => {
+          armOrRunConfirm('switch', currentEmail, () => {
             const curActive = resolveActiveEmail();
             void request('switch', {
-              email: entry.email,
+              email: currentEmail,
               ...(curActive ? { activeEmail: curActive } : {}),
             });
           });
         },
       });
+      const pinBtn = h(
+        'button',
+        {
+          type: 'button',
+          className: 'icon-btn settings-account-pin',
+          hidden: true,
+          onClick: () => {
+            const cur = Boolean(accountMeta?.[currentEmail]?.pinned);
+            void updateAccountMeta(currentEmail, { pinned: !cur });
+          },
+        },
+        [createSvgIcon('dot', { size: 12 })]
+      );
+      const editMetaBtn = h(
+        'button',
+        {
+          type: 'button',
+          className: 'icon-btn settings-account-edit-meta',
+          hidden: true,
+          onClick: () => {
+            editingMetaEmail = editingMetaEmail === currentEmail ? '' : currentEmail;
+            if (editingMetaEmail === currentEmail) {
+              const meta = accountMeta?.[currentEmail] || {};
+              aliasInput.value = meta.alias || '';
+              groupInput.value = meta.group || '';
+            }
+            render();
+          },
+        },
+        [createSvgIcon('sliders', { size: 12 })]
+      );
       const loadQuotaBtn = h(
         'button',
         {
@@ -750,7 +1017,7 @@ export const SettingsAccountTab = defineComponent({
           hidden: true,
           onClick: () => {
             clearConfirmTarget(false);
-            void request('quota', { email: entry.email, manual: true });
+            void request('quota', { email: currentEmail, manual: true });
           },
         },
         [createSvgIcon('refresh', { size: 12 })]
@@ -762,8 +1029,8 @@ export const SettingsAccountTab = defineComponent({
           className: 'icon-btn slot-remove-btn settings-account-remove',
           hidden: true,
           onClick: () => {
-            armOrRunConfirm('remove', entry.email, () => {
-              void request('remove', { email: entry.email });
+            armOrRunConfirm('remove', currentEmail, () => {
+              void request('remove', { email: currentEmail });
             });
           },
         },
@@ -774,15 +1041,58 @@ export const SettingsAccountTab = defineComponent({
         className: 'btn-ghost-sm btn-danger-confirm settings-account-remove-confirm',
         hidden: true,
         onClick: () => {
-          armOrRunConfirm('remove', entry.email, () => {
-            void request('remove', { email: entry.email });
+          armOrRunConfirm('remove', currentEmail, () => {
+            void request('remove', { email: currentEmail });
           });
         },
       });
 
+      const aliasInput = h('input', {
+        type: 'text',
+        className: 'settings-text-input account-meta-input',
+        maxlength: 32,
+        autocomplete: 'off',
+      });
+      const groupInput = h('input', {
+        type: 'text',
+        className: 'settings-text-input account-meta-input',
+        maxlength: 24,
+        autocomplete: 'off',
+      });
+      const saveMetaBtn = h('button', {
+        type: 'submit',
+        className: 'btn-primary btn-sm',
+      });
+      const cancelMetaBtn = h('button', {
+        type: 'button',
+        className: 'btn-ghost-sm',
+        onClick: () => {
+          editingMetaEmail = '';
+          render();
+        },
+      });
+      const metaEditorForm = h(
+        'form',
+        {
+          className: 'account-meta-editor',
+          hidden: true,
+          onSubmit: async (ev) => {
+            ev.preventDefault();
+            const alias = aliasInput.value.trim();
+            const group = groupInput.value.trim();
+            editingMetaEmail = '';
+            setTransientStatus('metaSavedToast', 2200);
+            await updateAccountMeta(currentEmail, { alias, group });
+          },
+        },
+        [aliasInput, groupInput, saveMetaBtn, cancelMetaBtn]
+      );
+
       const actionsWrap = h('div', { className: 'account-card-actions' }, [
         captureBtn,
         selectBtn,
+        pinBtn,
+        editMetaBtn,
         loadQuotaBtn,
         removeBtn,
         removeConfirmBtn,
@@ -792,25 +1102,46 @@ export const SettingsAccountTab = defineComponent({
 
       const cardEl = h('section', { className: 'panel account-card' }, [
         h('div', { className: 'panel-header account-card-head' }, [
-          h('div', { className: 'account-card-meta' }, [emailEl, tierPill, statePill]),
+          h('div', { className: 'account-card-meta' }, [
+            emailEl,
+            subEmailEl,
+            pinPill,
+            groupPill,
+            tierPill,
+            statePill,
+          ]),
           actionsWrap,
         ]),
+        metaEditorForm,
         poolsWrap,
         noteEl,
       ]);
       return {
         el: cardEl,
         refs: {
+          setEmail: (next) => {
+            currentEmail = next;
+          },
           cardEl,
           emailEl,
+          subEmailEl,
+          pinPill,
+          groupPill,
           tierPill,
           statePill,
           actionsWrap,
           captureBtn,
           selectBtn,
+          pinBtn,
+          editMetaBtn,
           loadQuotaBtn,
           removeBtn,
           removeConfirmBtn,
+          metaEditorForm,
+          aliasInput,
+          groupInput,
+          saveMetaBtn,
+          cancelMetaBtn,
           poolsWrap,
           noteEl,
         },
@@ -819,8 +1150,14 @@ export const SettingsAccountTab = defineComponent({
 
     function updateAccountCardDom(row, entry, ctx) {
       const addr = entry.email;
+      row.setEmail?.(addr);
       const active = entry.isActive;
       const isSaved = entry.isSaved;
+      const meta = accountMeta?.[addr] || {};
+      const alias = String(meta.alias || '').trim();
+      const group = String(meta.group || '').trim();
+      const pinned = Boolean(meta.pinned);
+      const isEditingMeta = editingMetaEmail === addr;
       const written = addr === selectedEmail && !active && switchState?.state === 'written';
       const cached = active ? null : savedQuotas.get(addr);
       const tierText = active
@@ -837,9 +1174,20 @@ export const SettingsAccountTab = defineComponent({
       const armedSwitch = confirmTarget?.type === 'switch' && confirmTarget.key === addr;
       const armedRemove = confirmTarget?.type === 'remove' && confirmTarget.key === addr;
 
-      patchClasses(row.cardEl, { 'is-active-account': active });
-      patchText(row.emailEl, addr);
+      patchClasses(row.cardEl, {
+        'is-active-account': active,
+        'is-pinned-account': pinned,
+      });
+      patchText(row.emailEl, alias || addr);
       patchAttr(row.emailEl, 'title', addr);
+      patchText(row.subEmailEl, alias ? addr : '');
+      patchAttr(row.subEmailEl, 'hidden', !alias);
+
+      patchText(row.pinPill, pinned ? t(key('pinnedTag')) : '');
+      patchAttr(row.pinPill, 'hidden', !pinned);
+
+      patchText(row.groupPill, group);
+      patchAttr(row.groupPill, 'hidden', !group);
 
       patchText(row.tierPill, tierText);
       patchAttr(row.tierPill, 'hidden', !tierText);
@@ -851,8 +1199,27 @@ export const SettingsAccountTab = defineComponent({
       const showCapture = active && !isSaved && ctx.riskAccepted && supported !== false;
       const showRemove = isSaved && ctx.riskAccepted;
       const showQuotaRefresh = !active && isSaved && ctx.riskAccepted;
-      const hasAnyAction = showCapture || canSwitch || showQuotaRefresh || showRemove;
+      const showMetaControls = ctx.riskAccepted && (isSaved || active);
+      const hasAnyAction = showCapture || canSwitch || showQuotaRefresh || showRemove || showMetaControls;
       patchAttr(row.actionsWrap, 'hidden', !hasAnyAction);
+
+      patchAttr(row.pinBtn, 'title', t(key(pinned ? 'unpin' : 'pin')));
+      patchAttr(row.pinBtn, 'aria-label', t(key(pinned ? 'unpin' : 'pin')));
+      patchClasses(row.pinBtn, { 'is-active': pinned });
+      patchAttr(row.pinBtn, 'hidden', active || !showMetaControls);
+
+      patchAttr(row.editMetaBtn, 'title', t(key('editMeta')));
+      patchAttr(row.editMetaBtn, 'aria-label', t(key('editMeta')));
+      patchClasses(row.editMetaBtn, { 'is-active': isEditingMeta });
+      patchAttr(row.editMetaBtn, 'hidden', !showMetaControls);
+
+      patchAttr(row.metaEditorForm, 'hidden', !isEditingMeta);
+      if (isEditingMeta) {
+        patchAttr(row.aliasInput, 'placeholder', t(key('aliasPlaceholder')));
+        patchAttr(row.groupInput, 'placeholder', t(key('groupPlaceholder')));
+        patchText(row.saveMetaBtn, t(key('saveMeta')));
+        patchText(row.cancelMetaBtn, t(key('cancelMeta')));
+      }
 
       patchText(row.captureBtn, t(key('capture')));
       patchAttr(row.captureBtn, 'hidden', !showCapture);
@@ -946,6 +1313,8 @@ export const SettingsAccountTab = defineComponent({
             riskAccepted,
             canWrite,
             confirmTarget?.key === entry.email ? confirmTarget.type : '',
+            accountMeta?.[entry.email],
+            editingMetaEmail === entry.email,
             quotas,
             activeTierBadge,
           ]),
@@ -1068,17 +1437,34 @@ export const SettingsAccountTab = defineComponent({
       patchAttr(refreshIntervalSelect.refs.triggerBtn, 'title', t(key('refreshFreqAria')));
       patchAttr(refreshIntervalSelect.el, 'hidden', supported === false);
 
+      const hasBackupTargets = accounts.some((addr) => addr && addr !== activeEmail);
+      const hasAnyManagedAccounts = Boolean(activeEmail) || accounts.length > 0;
+      const isRefreshingAll = Boolean(refreshAllProgress);
+      patchText(
+        refreshAllBtnLabel,
+        isRefreshingAll
+          ? t(key('refreshingAll'), refreshAllProgress)
+          : t(key('refreshAll'))
+      );
+      patchAttr(refreshAllBtn, 'hidden', !riskAccepted || !hasBackupTargets || vaultLocked || supported === false);
+      patchAttr(refreshAllBtn, 'disabled', !canWrite || isRefreshingAll);
+      patchClasses(refreshAllBtn, { 'is-spinning': isRefreshingAll });
+
+      patchAttr(copySummaryBtn, 'title', t(key('copySummary')));
+      patchAttr(copySummaryBtn, 'aria-label', t(key('copySummary')));
+      patchAttr(copySummaryBtn, 'hidden', !riskAccepted || !hasAnyManagedAccounts);
+
       patchAttr(reload, 'title', t(key('reload')));
       patchAttr(reload, 'aria-label', t(key('reload')));
       patchAttr(reload, 'disabled', Boolean(operation));
       patchClasses(reload, { 'is-spinning': operation === 'list' });
 
       patchAttr(form, 'hidden', !riskAccepted || !importOpen || vaultLocked || supported === false);
-      patchAttr(credential, 'placeholder', t(key('credentialPlaceholder')));
+      patchAttr(credential, 'placeholder', t(key('batchPlaceholder')));
       patchAttr(credential, 'disabled', !canWrite);
       patchText(save, t(key('save')));
       patchAttr(save, 'disabled', !canWrite);
-      patchText(importHint, t(key('importHint')));
+      patchText(importHint, t(key('batchHint')));
 
       const loginStatusKeys = {
         waiting: 'loginWaiting',
@@ -1126,15 +1512,17 @@ export const SettingsAccountTab = defineComponent({
           : operation === 'save' || operation === 'capture'
             ? 'verifying'
             : '');
-      const isFeedbackError = Boolean(errors.has(message));
-      const isFeedbackOk = okToastKeys.has(message);
-      patchText(feedback, message ? t(key(message)) : '');
-      patchAttr(feedback, 'title', message ? t(key(message)) : null);
+      const hasCustomToast = Boolean(!message && customToast?.text);
+      const feedbackText = message ? t(key(message)) : hasCustomToast ? customToast.text : '';
+      const isFeedbackError = Boolean(errors.has(message) || (hasCustomToast && customToast.tone === 'error'));
+      const isFeedbackOk = okToastKeys.has(message) || Boolean(hasCustomToast && customToast.tone !== 'error');
+      patchText(feedback, feedbackText);
+      patchAttr(feedback, 'title', feedbackText || null);
       patchClasses(feedback, {
         'is-error': isFeedbackError,
         'is-ok': isFeedbackOk,
       });
-      patchAttr(feedback, 'hidden', !message);
+      patchAttr(feedback, 'hidden', !feedbackText);
 
       const waiting =
         Boolean(selectedEmail) &&
@@ -1144,11 +1532,95 @@ export const SettingsAccountTab = defineComponent({
       patchText(pendingDesc, waiting ? t(key('pending'), { email: selectedEmail }) : '');
       patchAttr(pending, 'hidden', !waiting);
 
-      const backupEntries = riskAccepted
+      const rawBackupEntries = riskAccepted
         ? accounts
             .filter((addr) => addr && addr !== activeEmail)
             .map((addr) => ({ email: addr, isActive: false, isSaved: true }))
         : [];
+
+      const groups = collectAccountGroups(accounts, accountMeta);
+      const groupOptions = [
+        { value: 'all', label: t(key('groupAll')) },
+        ...groups.map((g) => ({ value: g, label: g })),
+        ...(groups.length > 0 ? [{ value: '__ungrouped__', label: t(key('groupUngrouped')) }] : []),
+      ];
+      if (
+        groupFilter !== 'all' &&
+        groupFilter !== '__ungrouped__' &&
+        !groups.includes(groupFilter)
+      ) {
+        groupFilter = 'all';
+      }
+
+      const showMultiTools = riskAccepted && rawBackupEntries.length > 0;
+      patchAttr(filterBar, 'hidden', !showMultiTools);
+      if (showMultiTools) {
+        patchAttr(searchInput, 'placeholder', t(key('searchPlaceholder')));
+        groupFilterSelect.setProps({
+          modelValue: groupFilter,
+          options: groupOptions,
+        });
+        sortSelect.setProps({
+          modelValue: accountListSort,
+          options: getAccountSortOptions(),
+        });
+      }
+
+      const stats = computeMultiAccountStats({
+        activeEmail,
+        activeQuotas: quotas,
+        backupEmails: accounts,
+        savedQuotas,
+      });
+      const bestSwitch = findBestSwitchRecommendation(rawBackupEntries, savedQuotas, accountMeta);
+      const showSummaryBanner = riskAccepted && stats.totalAccounts >= 2;
+      patchAttr(summaryBanner, 'hidden', !showSummaryBanner);
+      if (showSummaryBanner) {
+        patchText(
+          summaryTextEl,
+          t(key('summaryText'), {
+            total: stats.totalAccounts,
+            available: stats.availableCount,
+            best: stats.best5h !== null ? `${fmtPct(stats.best5h)}%` : '-',
+          })
+        );
+        if (bestSwitch) {
+          const displayBestName = bestSwitch.alias || bestSwitch.email;
+          patchText(
+            recommendTextEl,
+            t(key('recommendSwitch'), {
+              name: displayBestName,
+              percent: fmtPct(bestSwitch.primary5h ?? bestSwitch.score),
+            })
+          );
+          patchAttr(recommendTextEl, 'hidden', false);
+          patchText(recommendBtn, t(key('recommendBtn')));
+          patchAttr(recommendBtn, 'hidden', false);
+          patchAttr(recommendBtn, 'disabled', !canWrite);
+          recommendBtn.onclick = () => {
+            armOrRunConfirm('switch', bestSwitch.email, () => {
+              const curActive = resolveActiveEmail();
+              void request('switch', {
+                email: bestSwitch.email,
+                ...(curActive ? { activeEmail: curActive } : {}),
+              });
+            });
+          };
+        } else {
+          patchText(recommendTextEl, '');
+          patchAttr(recommendTextEl, 'hidden', true);
+          patchAttr(recommendBtn, 'hidden', true);
+          recommendBtn.onclick = null;
+        }
+      }
+
+      const backupEntries = filterAndSortBackupAccounts(rawBackupEntries, {
+        accountMeta,
+        searchQuery,
+        groupFilter,
+        sortBy: accountListSort,
+        savedQuotas,
+      });
       patchAttr(backupCardsHost, 'hidden', backupEntries.length === 0);
       patchKeyedList(backupCardsHost, backupEntries, {
         keyFn: (entry) => entry.email,
@@ -1159,6 +1631,8 @@ export const SettingsAccountTab = defineComponent({
             switchState?.state || '',
             canWrite,
             confirmTarget?.key === entry.email ? confirmTarget.type : '',
+            accountMeta?.[entry.email],
+            editingMetaEmail === entry.email,
             savedQuotas.get(entry.email),
             quotaVisibleLoading.has(entry.email),
             quotaErrors.get(entry.email),
@@ -1166,6 +1640,10 @@ export const SettingsAccountTab = defineComponent({
         createRow: createAccountCardDom,
         updateRow: (row, entry) => updateAccountCardDom(row, entry, cardCtx),
       });
+
+      const showFilterEmpty = showMultiTools && rawBackupEntries.length > 0 && backupEntries.length === 0;
+      patchText(filterEmptyTextEl, t(key('filterEmpty')));
+      patchAttr(filterEmptyPanel, 'hidden', !showFilterEmpty);
 
       const showEmpty = !activeEmail && (!riskAccepted || backupEntries.length === 0);
       patchText(
@@ -1578,12 +2056,62 @@ export const SettingsAccountTab = defineComponent({
       void request('changePassword', { currentPassword: curPwd, newPassword: nextPwd });
     }
 
-    function importCredential(event) {
+    async function importCredential(event) {
       event.preventDefault();
       if (operation) return;
-      const input = credential.value;
+      const rawInput = credential.value;
+      const items = parseBatchCredentialInputs(rawInput);
       credential.value = '';
-      void request('save', { credential: input });
+      if (items.length <= 1) {
+        void request('save', { credential: items[0] ?? rawInput });
+        return;
+      }
+
+      operation = 'save';
+      clearCustomToast();
+      setTransientStatus('', 0);
+      render();
+      let okCount = 0;
+      let failCount = 0;
+      let lastRes = null;
+      try {
+        for (const item of items) {
+          if (disposed) break;
+          try {
+            const res = await dispatchAccountPost('save', { credential: item });
+            if (res && !res.error) {
+              okCount += 1;
+              lastRes = res;
+            } else {
+              failCount += 1;
+            }
+          } catch {
+            failCount += 1;
+          }
+        }
+        if (lastRes) {
+          await request('list');
+        }
+        if (!disposed) {
+          if (okCount > 0) {
+            importOpen = false;
+            if (failCount > 0) {
+              setCustomToast(
+                t(key('batchResultToast'), { ok: okCount, fail: failCount }),
+                'ok',
+                3600
+              );
+            } else {
+              setTransientStatus('saved', 2600);
+            }
+          } else {
+            setCustomToast(t(key('batchAllFailed')), 'error', 3600);
+          }
+        }
+      } finally {
+        operation = '';
+        if (!disposed) render();
+      }
     }
 
     function renderAccount(value, quotaData, settingsData) {
@@ -1591,6 +2119,14 @@ export const SettingsAccountTab = defineComponent({
         settingsData?.accountQuotaRefreshMinutes !== undefined
           ? normalizeAccountQuotaRefreshMinutes(settingsData.accountQuotaRefreshMinutes)
           : refreshMinutes;
+      const nextSort =
+        settingsData?.accountListSort !== undefined
+          ? normalizeAccountListSort(settingsData.accountListSort)
+          : accountListSort;
+      const nextMeta =
+        settingsData?.accountMeta !== undefined
+          ? normalizeAccountMeta(settingsData.accountMeta)
+          : accountMeta;
       const nextRiskAccepted =
         acceptingRisk || settingsData?.accountSwitchRiskAccepted === undefined
           ? draftRiskAccepted
@@ -1599,6 +2135,8 @@ export const SettingsAccountTab = defineComponent({
         account === value &&
         quotas === quotaData &&
         refreshMinutes === nextRefreshMins &&
+        accountListSort === nextSort &&
+        JSON.stringify(accountMeta) === JSON.stringify(nextMeta) &&
         draftRiskAccepted === nextRiskAccepted
       ) {
         return;
@@ -1607,6 +2145,8 @@ export const SettingsAccountTab = defineComponent({
       account = value;
       quotas = quotaData;
       refreshMinutes = nextRefreshMins;
+      accountListSort = nextSort;
+      accountMeta = nextMeta;
       draftRiskAccepted = nextRiskAccepted;
       render();
       if (becameRiskUnlocked && riskLockedFromServer && !operation) {
@@ -1641,8 +2181,11 @@ export const SettingsAccountTab = defineComponent({
       clearLoginDismissTimer();
       clearInterval(quotaScheduleTimer);
       if (statusClearTimer) clearTimeout(statusClearTimer);
+      if (customToastTimer) clearTimeout(customToastTimer);
       if (confirmClearTimer) clearTimeout(confirmClearTimer);
       refreshIntervalSelect.destroy();
+      groupFilterSelect.destroy();
+      sortSelect.destroy();
       pwdModeSegment.destroy();
       quotaTrendCard.destroy();
       loginGeneration += 1;
