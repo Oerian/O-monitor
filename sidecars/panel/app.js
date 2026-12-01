@@ -2146,7 +2146,7 @@ return { createReactiveStore };
 const { I18N_MESSAGES_ZH_CN } = (() => {
 const I18N_MESSAGES_ZH_CN = Object.freeze({
 
-'app.title': '用量监控',
+'app.title': 'O-monitor · 用量监控',
 
 'nav.ariaMain': '主功能视图分割导航',
 'nav.overview': '实时监控',
@@ -3527,7 +3527,7 @@ return { I18N_MESSAGES_ZH_CN };
 // --- src/i18n/zh-TW.js ---
 const { I18N_MESSAGES_ZH_TW } = (() => {
 const I18N_MESSAGES_ZH_TW = Object.freeze({
-"app.title": "用量與速度監控",
+"app.title": "O-monitor · 用量監控",
 "nav.ariaMain": "主功能檢視導覽",
 "nav.overview": "即時監控",
 "nav.consumption": "用量統計",
@@ -4885,7 +4885,7 @@ return { I18N_MESSAGES_ZH_TW };
 const { I18N_MESSAGES_EN_US } = (() => {
 const I18N_MESSAGES_EN_US = Object.freeze({
 
-'app.title': 'Usage & Speed Monitor',
+'app.title': 'O-monitor',
 
 'nav.ariaMain': 'Main navigation views',
 'nav.overview': 'Live',

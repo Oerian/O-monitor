@@ -5,7 +5,7 @@
 
 export const I18N_MESSAGES_EN_US = Object.freeze({
   // Application / Document Metadata
-  'app.title': 'Usage & Speed Monitor',
+  'app.title': 'O-monitor',
 
   // Top Navigation
   'nav.ariaMain': 'Main navigation views',

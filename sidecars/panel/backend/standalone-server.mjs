@@ -118,8 +118,8 @@ export const STANDALONE_LOCALE_COPY = Object.freeze({
   },
   'en-US': {
     htmlLang: 'en-US',
-    title: 'Usage & Speed Monitor',
-    authTitle: 'Usage & Speed Monitor · Access Verification',
+    title: 'O-monitor',
+    authTitle: 'O-monitor · Access Verification',
     desc: 'Access token protection is enabled for this standalone monitor. Enter your token to continue.',
     err: 'Invalid access token. Please verify and try again.',
     placeholder: 'Enter --token access secret',

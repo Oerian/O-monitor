@@ -5,7 +5,7 @@
 
 export const I18N_MESSAGES_ZH_CN = Object.freeze({
   // Application / Document Metadata
-  'app.title': '用量监控',
+  'app.title': 'O-monitor · 用量监控',
 
   // Top Navigation
   'nav.ariaMain': '主功能视图分割导航',

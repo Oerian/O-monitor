@@ -5143,7 +5143,7 @@ test('Issue #44: standalone Web UI & panel sync <html lang> and <title> across e
     setI18nLanguage('en-US');
     syncDocumentLocale(fakeDoc);
     assert.equal(curLang, 'en-US');
-    assert.equal(curTitle, 'Usage & Speed Monitor');
+    assert.equal(curTitle, 'O-monitor');
     assert.equal(langWrites, 1);
     assert.equal(titleWrites, 1);
 
@@ -5155,7 +5155,7 @@ test('Issue #44: standalone Web UI & panel sync <html lang> and <title> across e
     setI18nLanguage('zh-CN');
     syncDocumentLocale(fakeDoc);
     assert.equal(curLang, 'zh-CN');
-    assert.equal(curTitle, '用量监控');
+    assert.equal(curTitle, 'O-monitor · 用量监控');
     assert.equal(langWrites, 2);
     assert.equal(titleWrites, 2);
   } finally {
@@ -5190,7 +5190,7 @@ test('Issue #44: standalone Web UI & panel sync <html lang> and <title> across e
   }
   const enIndexHtml = localizeStandaloneIndexHtml(rawIndexHtml, 'en-US');
   assert.match(enIndexHtml, /<html lang="en-US">/);
-  assert.match(enIndexHtml, /<title>Usage & Speed Monitor<\/title>/);
+  assert.match(enIndexHtml, /<title>O-monitor<\/title>/);
   const jaIndexHtml = localizeStandaloneIndexHtml(rawIndexHtml, 'ja-JP');
   assert.match(jaIndexHtml, /<html lang="ja-JP">/);
   assert.match(jaIndexHtml, /<title>使用量・速度モニター<\/title>/);
@@ -5214,7 +5214,7 @@ test('Issue #44: standalone Web UI & panel sync <html lang> and <title> across e
     assert.equal(enLogin.status, 401);
     const enLoginHtml = await enLogin.text();
     assert.match(enLoginHtml, /<html lang="en-US">/);
-    assert.match(enLoginHtml, /<title>Usage & Speed Monitor · Access Verification<\/title>/);
+    assert.match(enLoginHtml, /<title>O-monitor · Access Verification<\/title>/);
     assert.match(enLoginHtml, /Verify and Open Monitor/);
 
     // Invalid token POST from English browser -> English error message
@@ -5240,7 +5240,7 @@ test('Issue #44: standalone Web UI & panel sync <html lang> and <title> across e
     assert.equal(enAuthed.status, 200);
     const enPage = await enAuthed.text();
     assert.match(enPage, /<html lang="en-US">/);
-    assert.match(enPage, /<title>Usage & Speed Monitor<\/title>/);
+    assert.match(enPage, /<title>O-monitor<\/title>/);
 
     // Explicit zh-CN setting overrides English Accept-Language header
     mockLang = 'zh-CN';

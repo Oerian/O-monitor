@@ -4,7 +4,7 @@
  */
 
 export const I18N_MESSAGES_ZH_TW = Object.freeze({
-  "app.title": "用量與速度監控",
+  "app.title": "O-monitor · 用量監控",
   "nav.ariaMain": "主功能檢視導覽",
   "nav.overview": "即時監控",
   "nav.consumption": "用量統計",

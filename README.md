@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Antigravity Usage & Speed Monitor Logo" width="84" />
+<img src="assets/logo.svg" alt="O-monitor Logo" width="84" />
 
-# Antigravity Usage & Speed Monitor
+# O-monitor
 
-Local usage, speed, context, and quota monitor for Google Antigravity 2.0, Antigravity IDE, VS Code (official extension), and Antigravity CLI, with no external npm dependencies.
+Local usage, speed, context, quota, and enhanced multi-account monitor for Google Antigravity 2.0, Antigravity IDE, VS Code (official extension), and Antigravity CLI (enhanced from `yuhuan-dev/antigravity-usage-monitor`), with no external npm dependencies.
 
 [![Release](https://img.shields.io/github/v/release/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=2A5E76&label=release)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/yuhuan-dev/antigravity-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases)
