@@ -81,6 +81,20 @@ test('filterAndSortBackupAccounts respects pin priority, group filter, search qu
     savedQuotas,
   });
   assert.deepEqual(searched.map((item) => item.email), ['b@example.com']);
+
+  const zeroQuotaEntries = [
+    { email: 'zero@example.com', isActive: false, isSaved: true },
+    ...entries,
+  ];
+  const zeroMap = new Map(savedQuotas);
+  zeroMap.set('zero@example.com', { pools: [{ poolKey: 'gemini', remainingPct: 0, weeklyRemainingPct: 0 }] });
+  const availOnly = filterAndSortBackupAccounts(zeroQuotaEntries, {
+    accountMeta,
+    onlyAvailable: true,
+    savedQuotas: zeroMap,
+  });
+  assert.equal(availOnly.some((item) => item.email === 'zero@example.com'), false);
+  assert.equal(availOnly.length, 3);
 });
 
 test('findBestSwitchRecommendation and computeMultiAccountStats pick highest available backup account', () => {
@@ -156,12 +170,12 @@ test('buildAccountsQuotaMarkdown formats multi-account summary table cleanly', (
       ],
     ]),
     accountMeta: {
-      'main@example.com': { alias: '主力', group: '工作' },
+      'main@example.com': { alias: '主力|测试', group: '工作\n组' },
     },
     labels: { active: '当前', backup: '备用' },
   });
 
-  assert.equal(md.includes('主力 (main@example.com)'), true);
-  assert.equal(md.includes('| 工作 | Pro | 当前 | 40% / 70% | 90% / 95% |'), true);
+  assert.equal(md.includes('主力 测试 (main@example.com)'), true);
+  assert.equal(md.includes('| 工作 组 | Pro | 当前 | 40% / 70% | 90% / 95% |'), true);
   assert.equal(md.includes('| backup@example.com | - | Free | 备用 | 100% / 100% | - |'), true);
 });

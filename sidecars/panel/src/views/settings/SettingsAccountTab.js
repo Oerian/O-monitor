@@ -69,7 +69,7 @@ const errors = new Set([
   'loginStartFailed', 'loginExchangeFailed', 'loginExpired', 'loginDenied',
   'vaultLocked', 'wrongPassword', 'invalidPassword', 'passwordMismatch',
   'passwordRateLimited', 'vaultDecryptFailed', 'passphraseRequired', 'keyringUnavailable',
-  'invalidActionNonce', 'riskNotAccepted',
+  'invalidActionNonce', 'riskNotAccepted', 'copyFailedToast',
 ]);
 
 const okToastKeys = new Set([
@@ -237,8 +237,11 @@ export const SettingsAccountTab = defineComponent({
     let accountMeta = normalizeAccountMeta(initialSettings?.accountMeta);
     let searchQuery = '';
     let groupFilter = 'all';
+    let onlyAvailable = false;
     let editingMetaEmail = '';
+    let currentBestSwitchEmail = '';
     let refreshAllProgress = null;
+    let batchImportProgress = null;
     let customToast = null;
     let customToastTimer = null;
     let draftRiskAccepted = Boolean(initialSettings?.accountSwitchRiskAccepted);
@@ -440,10 +443,33 @@ export const SettingsAccountTab = defineComponent({
           await navigator.clipboard.writeText(markdown);
           setTransientStatus('copiedSummaryToast', 2400);
           render();
+          return;
         }
       } catch {
-        // Ignore clipboard denial in restricted environments
+        // Fall through to execCommand fallback
       }
+      try {
+        if (typeof document !== 'undefined' && document.body) {
+          const ta = document.createElement('textarea');
+          ta.value = markdown;
+          ta.setAttribute('readonly', 'true');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const copied = document.execCommand?.('copy');
+          document.body.removeChild(ta);
+          if (copied) {
+            setTransientStatus('copiedSummaryToast', 2400);
+            render();
+            return;
+          }
+        }
+      } catch {
+        // Fall through to failure toast
+      }
+      setTransientStatus('copyFailedToast', 2800);
+      render();
     }
 
     function clearLoginDismissTimer() {
@@ -818,6 +844,17 @@ export const SettingsAccountTab = defineComponent({
       type: 'button',
       className: 'btn-ghost-sm account-recommend-btn',
       hidden: true,
+      onClick: () => {
+        if (!currentBestSwitchEmail) return;
+        const targetEmail = currentBestSwitchEmail;
+        armOrRunConfirm('switch', targetEmail, () => {
+          const curActive = resolveActiveEmail();
+          void request('switch', {
+            email: targetEmail,
+            ...(curActive ? { activeEmail: curActive } : {}),
+          });
+        });
+      },
     });
     const summaryBanner = h('div', { className: 'panel account-summary-banner', hidden: true }, [
       summaryTextEl,
@@ -860,8 +897,17 @@ export const SettingsAccountTab = defineComponent({
         }
       },
     });
+    const onlyAvailableBtn = h('button', {
+      type: 'button',
+      className: 'btn-ghost-sm account-filter-avail-btn',
+      onClick: () => {
+        onlyAvailable = !onlyAvailable;
+        render();
+      },
+    });
     const filterBar = h('div', { className: 'account-filter-bar', hidden: true }, [
       searchInput,
+      onlyAvailableBtn,
       groupFilterSelect.el,
       sortSelect.el,
     ]);
@@ -1262,6 +1308,15 @@ export const SettingsAccountTab = defineComponent({
         noteText = t(key('noQuota'));
       } else if (!active && cached && poolCount === 0) {
         noteText = t(key('emptyCredentialQuota'));
+      } else if (!active && cached && poolCount > 0 && Number.isFinite(Number(cached.fetchedAt))) {
+        const ageMins = Math.max(0, Math.floor((Date.now() - Number(cached.fetchedAt)) / 60_000));
+        if (ageMins < 1) {
+          noteText = t(key('quotaUpdatedJustNow'));
+        } else if (ageMins < 60) {
+          noteText = t(key('quotaUpdatedMins'), { mins: ageMins });
+        } else {
+          noteText = t(key('quotaUpdatedHours'), { hours: Math.floor(ageMins / 60) });
+        }
       }
       patchText(row.noteEl, noteText);
       patchClasses(row.noteEl, { 'is-error': Boolean(quotaError) });
@@ -1513,7 +1568,11 @@ export const SettingsAccountTab = defineComponent({
             ? 'verifying'
             : '');
       const hasCustomToast = Boolean(!message && customToast?.text);
-      const feedbackText = message ? t(key(message)) : hasCustomToast ? customToast.text : '';
+      const batchProgressText =
+        operation === 'save' && batchImportProgress
+          ? t(key('batchImporting'), batchImportProgress)
+          : '';
+      const feedbackText = batchProgressText || (message ? t(key(message)) : hasCustomToast ? customToast.text : '');
       const isFeedbackError = Boolean(errors.has(message) || (hasCustomToast && customToast.tone === 'error'));
       const isFeedbackOk = okToastKeys.has(message) || Boolean(hasCustomToast && customToast.tone !== 'error');
       patchText(feedback, feedbackText);
@@ -1556,10 +1615,15 @@ export const SettingsAccountTab = defineComponent({
       patchAttr(filterBar, 'hidden', !showMultiTools);
       if (showMultiTools) {
         patchAttr(searchInput, 'placeholder', t(key('searchPlaceholder')));
-        groupFilterSelect.setProps({
-          modelValue: groupFilter,
-          options: groupOptions,
-        });
+        patchText(onlyAvailableBtn, t(key('onlyAvailable')));
+        patchClasses(onlyAvailableBtn, { 'is-active': onlyAvailable });
+        patchAttr(groupFilterSelect.el, 'hidden', groups.length === 0);
+        if (groups.length > 0) {
+          groupFilterSelect.setProps({
+            modelValue: groupFilter,
+            options: groupOptions,
+          });
+        }
         sortSelect.setProps({
           modelValue: accountListSort,
           options: getAccountSortOptions(),
@@ -1575,6 +1639,7 @@ export const SettingsAccountTab = defineComponent({
       const bestSwitch = findBestSwitchRecommendation(rawBackupEntries, savedQuotas, accountMeta);
       const showSummaryBanner = riskAccepted && stats.totalAccounts >= 2;
       patchAttr(summaryBanner, 'hidden', !showSummaryBanner);
+      currentBestSwitchEmail = showSummaryBanner && bestSwitch ? bestSwitch.email : '';
       if (showSummaryBanner) {
         patchText(
           summaryTextEl,
@@ -1597,20 +1662,10 @@ export const SettingsAccountTab = defineComponent({
           patchText(recommendBtn, t(key('recommendBtn')));
           patchAttr(recommendBtn, 'hidden', false);
           patchAttr(recommendBtn, 'disabled', !canWrite);
-          recommendBtn.onclick = () => {
-            armOrRunConfirm('switch', bestSwitch.email, () => {
-              const curActive = resolveActiveEmail();
-              void request('switch', {
-                email: bestSwitch.email,
-                ...(curActive ? { activeEmail: curActive } : {}),
-              });
-            });
-          };
         } else {
           patchText(recommendTextEl, '');
           patchAttr(recommendTextEl, 'hidden', true);
           patchAttr(recommendBtn, 'hidden', true);
-          recommendBtn.onclick = null;
         }
       }
 
@@ -1618,6 +1673,7 @@ export const SettingsAccountTab = defineComponent({
         accountMeta,
         searchQuery,
         groupFilter,
+        onlyAvailable,
         sortBy: accountListSort,
         savedQuotas,
       });
@@ -1782,6 +1838,12 @@ export const SettingsAccountTab = defineComponent({
         } else if (action === 'remove') {
           savedQuotas.delete(fields.email);
           quotaErrors.delete(fields.email);
+          if (fields.email && accountMeta?.[fields.email]) {
+            const nextMeta = { ...accountMeta };
+            delete nextMeta[fields.email];
+            accountMeta = normalizeAccountMeta(nextMeta);
+            void saveSettingsPatch({ accountMeta }).catch(() => {});
+          }
           syncWarmCache();
           setTransientStatus('removed', 2600);
         } else if (action === 'switch') {
@@ -2068,6 +2130,7 @@ export const SettingsAccountTab = defineComponent({
       }
 
       operation = 'save';
+      batchImportProgress = { done: 0, total: items.length };
       clearCustomToast();
       setTransientStatus('', 0);
       render();
@@ -2075,7 +2138,8 @@ export const SettingsAccountTab = defineComponent({
       let failCount = 0;
       let lastRes = null;
       try {
-        for (const item of items) {
+        for (let idx = 0; idx < items.length; idx += 1) {
+          const item = items[idx];
           if (disposed) break;
           try {
             const res = await dispatchAccountPost('save', { credential: item });
@@ -2087,6 +2151,10 @@ export const SettingsAccountTab = defineComponent({
             }
           } catch {
             failCount += 1;
+          }
+          if (!disposed) {
+            batchImportProgress = { done: idx + 1, total: items.length };
+            render();
           }
         }
         if (lastRes) {
@@ -2110,6 +2178,7 @@ export const SettingsAccountTab = defineComponent({
         }
       } finally {
         operation = '';
+        batchImportProgress = null;
         if (!disposed) render();
       }
     }

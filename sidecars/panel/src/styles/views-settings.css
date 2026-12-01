@@ -1238,6 +1238,17 @@
   flex: 0 0 auto;
 }
 
+.account-filter-avail-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.account-filter-avail-btn.is-active {
+  color: var(--accent-primary);
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
 .account-card.is-pinned-account {
   border-color: color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle));
 }

@@ -2926,6 +2926,12 @@ const I18N_MESSAGES_ZH_CN = Object.freeze({
 'settings.account.batchHint': '支持单条 OAuth JSON / 1//... Token，或多行 / JSON 数组批量导入。',
 'settings.account.batchResultToast': '已导入 {ok} 个账号，跳过 {fail} 条无效条目。',
 'settings.account.batchAllFailed': '未找到可导入的有效凭证，请检查格式。',
+'settings.account.onlyAvailable': '仅看有余量',
+'settings.account.batchImporting': '正在导入 ({done}/{total})…',
+'settings.account.copyFailedToast': '复制失败，请检查剪贴板权限。',
+'settings.account.quotaUpdatedJustNow': '配额刚刚更新',
+'settings.account.quotaUpdatedMins': '配额更新于 {mins} 分钟前',
+'settings.account.quotaUpdatedHours': '配额更新于 {hours} 小时前',
 'settings.saving': '保存中…',
 'settings.saved': '已保存',
 'settings.saveFailed': '保存失败',
@@ -4281,6 +4287,12 @@ const I18N_MESSAGES_ZH_TW = Object.freeze({
 "settings.account.batchHint": "支援單筆 OAuth JSON / 1//... Token，或多行 / JSON 陣列批次匯入。",
 "settings.account.batchResultToast": "已匯入 {ok} 個帳號，略過 {fail} 筆無效項目。",
 "settings.account.batchAllFailed": "未找到可匯入的有效憑證，請檢查格式。",
+"settings.account.onlyAvailable": "僅看有餘量",
+"settings.account.batchImporting": "正在匯入 ({done}/{total})…",
+"settings.account.copyFailedToast": "複製失敗，請檢查剪貼簿權限。",
+"settings.account.quotaUpdatedJustNow": "配額剛剛更新",
+"settings.account.quotaUpdatedMins": "配額更新於 {mins} 分鐘前",
+"settings.account.quotaUpdatedHours": "配額更新於 {hours} 小時前",
 "settings.subTab.aria": "控制中心分類切換",
 "settings.saving": "儲存中…",
 "settings.saved": "已儲存",
@@ -5646,6 +5658,12 @@ const I18N_MESSAGES_EN_US = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 'settings.subTab.aria': 'Control Center category tabs',
 'settings.saving': 'Saving…',
 'settings.saved': 'Saved',
@@ -7002,6 +7020,12 @@ const I18N_MESSAGES_JA_JP = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 "settings.subTab.aria": "コントロールセンター分類タブ",
 "settings.saving": "保存中…",
 "settings.saved": "保存済み",
@@ -8350,6 +8374,12 @@ const I18N_MESSAGES_KO_KR = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 "settings.subTab.aria": "제어 센터 카테고리 탭",
 "settings.saving": "저장 중…",
 "settings.saved": "저장됨",
@@ -9698,6 +9728,12 @@ const I18N_MESSAGES_DE_DE = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 "settings.subTab.aria": "Kategorie-Tabs des Kontrollzentrums",
 "settings.saving": "Wird gespeichert…",
 "settings.saved": "Gespeichert",
@@ -11046,6 +11082,12 @@ const I18N_MESSAGES_FR_FR = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 "settings.subTab.aria": "Onglets de catégorie du centre de contrôle",
 "settings.saving": "Enregistrement…",
 "settings.saved": "Enregistré",
@@ -12411,6 +12453,12 @@ const I18N_MESSAGES_VI_VN = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 'settings.subTab.aria': 'Các tab trung tâm điều khiển',
 'settings.saving': 'Đang lưu…',
 'settings.saved': 'Đã lưu',
@@ -13784,6 +13832,12 @@ const I18N_MESSAGES_RU_RU = Object.freeze({
 'settings.account.batchHint': 'Supports single OAuth JSON / 1//... token, or multi-line / JSON array batch import.',
 'settings.account.batchResultToast': 'Imported {ok} account(s), skipped {fail} invalid item(s).',
 'settings.account.batchAllFailed': 'No valid credentials found to import.',
+'settings.account.onlyAvailable': 'Available only',
+'settings.account.batchImporting': 'Importing ({done}/{total})…',
+'settings.account.copyFailedToast': 'Copy failed. Please check clipboard permissions.',
+'settings.account.quotaUpdatedJustNow': 'Quota updated just now',
+'settings.account.quotaUpdatedMins': 'Quota updated {mins}m ago',
+'settings.account.quotaUpdatedHours': 'Quota updated {hours}h ago',
 'settings.subTab.aria': 'Вкладки разделов центра управления',
 'settings.saving': 'Сохранение…',
 'settings.saved': 'Сохранено',
@@ -50313,7 +50367,14 @@ return groups;
 
 function filterAndSortBackupAccounts(
 entries,
-{accountMeta ={},searchQuery = '',groupFilter = 'all',sortBy = 'default',savedQuotas = new Map()} ={}
+{
+accountMeta ={},
+searchQuery = '',
+groupFilter = 'all',
+onlyAvailable = false,
+sortBy = 'default',
+savedQuotas = new Map(),
+} ={}
 ){
 const query = String(searchQuery || '').trim().toLowerCase();
 const filter = String(groupFilter || 'all').trim();
@@ -50324,6 +50385,11 @@ if(filter === '__ungrouped__'){
 if(group)return false;
 } else if(filter && filter !== 'all'){
 if(group !== filter)return false;
+}
+if(onlyAvailable){
+const cached = savedQuotas instanceof Map ? savedQuotas.get(entry.email): savedQuotas?.[entry.email];
+const summary = extractAccountQuotaSummary(cached?.pools);
+if(summary.hasData && !summary.hasAvailableQuota)return false;
 }
 if(query){
 const emailMatch = entry.email.toLowerCase().includes(query);
@@ -50465,6 +50531,9 @@ return Array.from(new Set(lines));
 function fmtPctText(val){
 return Number.isFinite(val)? `${+Number(val).toFixed(1)}%` : '-';
 }
+function escapeMdCell(val){
+return String(val ?? '').replace(/[\r\n|]+/g,' ').trim();
+}
 
 function buildAccountsQuotaMarkdown({
 activeEmail,
@@ -50498,8 +50567,10 @@ tierName: cached.tierName,
 tierMultiplier: cached.tierMultiplier,
 })|| '-'
 : '-';
-const nameCell = meta.alias ? `${meta.alias} (${addr})` : addr;
-const groupCell = meta.group || '-';
+const safeAlias = escapeMdCell(meta.alias);
+const safeGroup = escapeMdCell(meta.group);
+const nameCell = safeAlias ? `${safeAlias} (${addr})` : addr;
+const groupCell = safeGroup || '-';
 const stateCell = isActive ? labels.active || 'Active' : labels.backup || 'Backup';
 const geminiCell =
 summary.gemini5h !== null || summary.geminiWeekly !== null
@@ -50552,7 +50623,7 @@ const errors = new Set([
 'loginStartFailed','loginExchangeFailed','loginExpired','loginDenied',
 'vaultLocked','wrongPassword','invalidPassword','passwordMismatch',
 'passwordRateLimited','vaultDecryptFailed','passphraseRequired','keyringUnavailable',
-'invalidActionNonce','riskNotAccepted',
+'invalidActionNonce','riskNotAccepted','copyFailedToast',
 ]);
 const okToastKeys = new Set([
 'saved','removed','switched',
@@ -50706,8 +50777,11 @@ initialSettings?.accountListSort ?? DEFAULT_ACCOUNT_LIST_SORT
 let accountMeta = normalizeAccountMeta(initialSettings?.accountMeta);
 let searchQuery = '';
 let groupFilter = 'all';
+let onlyAvailable = false;
 let editingMetaEmail = '';
+let currentBestSwitchEmail = '';
 let refreshAllProgress = null;
+let batchImportProgress = null;
 let customToast = null;
 let customToastTimer = null;
 let draftRiskAccepted = Boolean(initialSettings?.accountSwitchRiskAccepted);
@@ -50899,10 +50973,33 @@ if(navigator?.clipboard?.writeText){
 await navigator.clipboard.writeText(markdown);
 setTransientStatus('copiedSummaryToast',2400);
 render();
+return;
 }
 } catch{
 
 }
+try{
+if(typeof document !== 'undefined' && document.body){
+const ta = document.createElement('textarea');
+ta.value = markdown;
+ta.setAttribute('readonly','true');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+const copied = document.execCommand?.('copy');
+document.body.removeChild(ta);
+if(copied){
+setTransientStatus('copiedSummaryToast',2400);
+render();
+return;
+}
+}
+} catch{
+
+}
+setTransientStatus('copyFailedToast',2800);
+render();
 }
 function clearLoginDismissTimer(){
 if(loginDismissTimer){
@@ -51258,6 +51355,17 @@ const recommendBtn = h('button',{
 type: 'button',
 className: 'btn-ghost-sm account-recommend-btn',
 hidden: true,
+onClick:()=>{
+if(!currentBestSwitchEmail)return;
+const targetEmail = currentBestSwitchEmail;
+armOrRunConfirm('switch',targetEmail,()=>{
+const curActive = resolveActiveEmail();
+void request('switch',{
+email: targetEmail,
+...(curActive ?{activeEmail: curActive} :{}),
+});
+});
+},
 });
 const summaryBanner = h('div',{className: 'panel account-summary-banner',hidden: true},[
 summaryTextEl,
@@ -51299,8 +51407,17 @@ await saveSettingsPatch({accountListSort: nextSort});
 }
 },
 });
+const onlyAvailableBtn = h('button',{
+type: 'button',
+className: 'btn-ghost-sm account-filter-avail-btn',
+onClick:()=>{
+onlyAvailable = !onlyAvailable;
+render();
+},
+});
 const filterBar = h('div',{className: 'account-filter-bar',hidden: true},[
 searchInput,
+onlyAvailableBtn,
 groupFilterSelect.el,
 sortSelect.el,
 ]);
@@ -51676,6 +51793,15 @@ noteText = t(key('quotaStale'));
 noteText = t(key('noQuota'));
 } else if(!active && cached && poolCount === 0){
 noteText = t(key('emptyCredentialQuota'));
+} else if(!active && cached && poolCount > 0 && Number.isFinite(Number(cached.fetchedAt))){
+const ageMins = Math.max(0,Math.floor((Date.now()- Number(cached.fetchedAt))/ 60_000));
+if(ageMins < 1){
+noteText = t(key('quotaUpdatedJustNow'));
+} else if(ageMins < 60){
+noteText = t(key('quotaUpdatedMins'),{mins: ageMins});
+} else{
+noteText = t(key('quotaUpdatedHours'),{hours: Math.floor(ageMins / 60)});
+}
 }
 patchText(row.noteEl,noteText);
 patchClasses(row.noteEl,{'is-error': Boolean(quotaError)});
@@ -51905,7 +52031,11 @@ failedSwitch ||
 ? 'verifying'
 : '');
 const hasCustomToast = Boolean(!message && customToast?.text);
-const feedbackText = message ? t(key(message)): hasCustomToast ? customToast.text : '';
+const batchProgressText =
+operation === 'save' && batchImportProgress
+? t(key('batchImporting'),batchImportProgress)
+: '';
+const feedbackText = batchProgressText ||(message ? t(key(message)): hasCustomToast ? customToast.text : '');
 const isFeedbackError = Boolean(errors.has(message)||(hasCustomToast && customToast.tone === 'error'));
 const isFeedbackOk = okToastKeys.has(message)|| Boolean(hasCustomToast && customToast.tone !== 'error');
 patchText(feedback,feedbackText);
@@ -51944,10 +52074,15 @@ const showMultiTools = riskAccepted && rawBackupEntries.length > 0;
 patchAttr(filterBar,'hidden',!showMultiTools);
 if(showMultiTools){
 patchAttr(searchInput,'placeholder',t(key('searchPlaceholder')));
+patchText(onlyAvailableBtn,t(key('onlyAvailable')));
+patchClasses(onlyAvailableBtn,{'is-active': onlyAvailable});
+patchAttr(groupFilterSelect.el,'hidden',groups.length === 0);
+if(groups.length > 0){
 groupFilterSelect.setProps({
 modelValue: groupFilter,
 options: groupOptions,
 });
+}
 sortSelect.setProps({
 modelValue: accountListSort,
 options: getAccountSortOptions(),
@@ -51962,6 +52097,7 @@ savedQuotas,
 const bestSwitch = findBestSwitchRecommendation(rawBackupEntries,savedQuotas,accountMeta);
 const showSummaryBanner = riskAccepted && stats.totalAccounts >= 2;
 patchAttr(summaryBanner,'hidden',!showSummaryBanner);
+currentBestSwitchEmail = showSummaryBanner && bestSwitch ? bestSwitch.email : '';
 if(showSummaryBanner){
 patchText(
 summaryTextEl,
@@ -51984,26 +52120,17 @@ patchAttr(recommendTextEl,'hidden',false);
 patchText(recommendBtn,t(key('recommendBtn')));
 patchAttr(recommendBtn,'hidden',false);
 patchAttr(recommendBtn,'disabled',!canWrite);
-recommendBtn.onclick =()=>{
-armOrRunConfirm('switch',bestSwitch.email,()=>{
-const curActive = resolveActiveEmail();
-void request('switch',{
-email: bestSwitch.email,
-...(curActive ?{activeEmail: curActive} :{}),
-});
-});
-};
 } else{
 patchText(recommendTextEl,'');
 patchAttr(recommendTextEl,'hidden',true);
 patchAttr(recommendBtn,'hidden',true);
-recommendBtn.onclick = null;
 }
 }
 const backupEntries = filterAndSortBackupAccounts(rawBackupEntries,{
 accountMeta,
 searchQuery,
 groupFilter,
+onlyAvailable,
 sortBy: accountListSort,
 savedQuotas,
 });
@@ -52163,6 +52290,12 @@ setTransientStatus('saved',2600);
 } else if(action === 'remove'){
 savedQuotas.delete(fields.email);
 quotaErrors.delete(fields.email);
+if(fields.email && accountMeta?.[fields.email]){
+const nextMeta ={...accountMeta};
+delete nextMeta[fields.email];
+accountMeta = normalizeAccountMeta(nextMeta);
+void saveSettingsPatch({accountMeta}).catch(()=>{});
+}
 syncWarmCache();
 setTransientStatus('removed',2600);
 } else if(action === 'switch'){
@@ -52438,6 +52571,7 @@ void request('save',{credential: items[0]?? rawInput});
 return;
 }
 operation = 'save';
+batchImportProgress ={done: 0,total: items.length};
 clearCustomToast();
 setTransientStatus('',0);
 render();
@@ -52445,7 +52579,8 @@ let okCount = 0;
 let failCount = 0;
 let lastRes = null;
 try{
-for(const item of items){
+for(let idx = 0;idx < items.length;idx += 1){
+const item = items[idx];
 if(disposed)break;
 try{
 const res = await dispatchAccountPost('save',{credential: item});
@@ -52457,6 +52592,10 @@ failCount += 1;
 }
 } catch{
 failCount += 1;
+}
+if(!disposed){
+batchImportProgress ={done: idx + 1,total: items.length};
+render();
 }
 }
 if(lastRes){
@@ -52480,6 +52619,7 @@ setCustomToast(t(key('batchAllFailed')),'error',3600);
 }
 } finally{
 operation = '';
+batchImportProgress = null;
 if(!disposed)render();
 }
 }

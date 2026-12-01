@@ -130,7 +130,14 @@ export function collectAccountGroups(emails, accountMeta = {}) {
  */
 export function filterAndSortBackupAccounts(
   entries,
-  { accountMeta = {}, searchQuery = '', groupFilter = 'all', sortBy = 'default', savedQuotas = new Map() } = {}
+  {
+    accountMeta = {},
+    searchQuery = '',
+    groupFilter = 'all',
+    onlyAvailable = false,
+    sortBy = 'default',
+    savedQuotas = new Map(),
+  } = {}
 ) {
   const query = String(searchQuery || '').trim().toLowerCase();
   const filter = String(groupFilter || 'all').trim();
@@ -142,6 +149,12 @@ export function filterAndSortBackupAccounts(
       if (group) return false;
     } else if (filter && filter !== 'all') {
       if (group !== filter) return false;
+    }
+
+    if (onlyAvailable) {
+      const cached = savedQuotas instanceof Map ? savedQuotas.get(entry.email) : savedQuotas?.[entry.email];
+      const summary = extractAccountQuotaSummary(cached?.pools);
+      if (summary.hasData && !summary.hasAvailableQuota) return false;
     }
 
     if (query) {
@@ -311,6 +324,10 @@ function fmtPctText(val) {
   return Number.isFinite(val) ? `${+Number(val).toFixed(1)}%` : '-';
 }
 
+function escapeMdCell(val) {
+  return String(val ?? '').replace(/[\r\n|]+/g, ' ').trim();
+}
+
 /**
  * 生成多账号配额汇总 Markdown 文本（不含任何凭证机密）。
  */
@@ -347,8 +364,10 @@ export function buildAccountsQuotaMarkdown({
             tierMultiplier: cached.tierMultiplier,
           }) || '-'
         : '-';
-    const nameCell = meta.alias ? `${meta.alias} (${addr})` : addr;
-    const groupCell = meta.group || '-';
+    const safeAlias = escapeMdCell(meta.alias);
+    const safeGroup = escapeMdCell(meta.group);
+    const nameCell = safeAlias ? `${safeAlias} (${addr})` : addr;
+    const groupCell = safeGroup || '-';
     const stateCell = isActive ? labels.active || 'Active' : labels.backup || 'Backup';
     const geminiCell =
       summary.gemini5h !== null || summary.geminiWeekly !== null
